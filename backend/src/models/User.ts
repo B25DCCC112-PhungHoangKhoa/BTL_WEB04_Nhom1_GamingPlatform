@@ -33,6 +33,10 @@ export const userSchema = new Schema(
       default: null,
       trim: true,
     },
+    refreshToken: {
+      type: String,
+      default: null
+    }
   },
   { timestamps: true },
 );

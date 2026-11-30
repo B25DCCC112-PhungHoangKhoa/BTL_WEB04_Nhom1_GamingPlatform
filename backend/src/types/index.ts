@@ -77,6 +77,7 @@ export interface LoginRequestBody {
 export interface AuthJwtPayload {
   id: string;
   role: 'client' | 'admin';
+  type?: 'access' | 'refresh';
 }
 
 
@@ -136,6 +137,13 @@ export interface UpdateOrderStatusRequestBody {
 
 export interface ConfirmRefundRequestBody {
   refundProof?: string;
+}
+export interface RefreshTokenRequestBody {
+  refreshToken: string;
+}
+
+export interface LogoutRequestBody {
+  refreshToken?: string;
 }
 export type OrderStatus = 'pending' | 'in_progress' | 'completed' | 'canceled';
 export type PaymentStatus = 'pending' | 'paid' | 'refunded';
