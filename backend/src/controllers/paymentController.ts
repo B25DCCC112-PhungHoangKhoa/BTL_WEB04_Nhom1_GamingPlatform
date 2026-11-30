@@ -23,7 +23,7 @@ export async function handleSepayPaymentWebhook(req: Request, res: Response): Pr
       const authHeader = (req.headers['authorization'] as string);
       const expectedHeader = `Apikey ${webhookKey}`;
       if (authHeader !== expectedHeader && authHeader !== webhookKey) {
-        console.warn('[SePay Webhook] Unauthorized webhook attempt:', authHeader);
+        console.warn('[SePay Webhook] Chưa được xác thực:', authHeader);
         res.status(401).json({ success: false, message: 'Unauthorized' });
         return;
       }
@@ -32,35 +32,21 @@ export async function handleSepayPaymentWebhook(req: Request, res: Response): Pr
     const payload: SepayWebhookBody = req.body || {};
     console.log('[SePay Webhook] Received payload:', JSON.stringify(payload));
 
-    // Chỉ nhận tiền vào ('in')
+    // Chỉ tiền vào ('in')
     if (payload.transferType && payload.transferType.toLowerCase() === 'out') {
-      console.log('[SePay Webhook] Ignored outgoing transfer');
-      res.status(200).json({ success: true, message: 'Ignored outgoing transfer' });
+      console.log('[SePay Webhook] Bỏ qua tiền ra (outgoing transfer), không xử lý đơn hàng.');
+      res.status(200).json({ success: true, message: 'Bỏ qua tiền ra' });
       return;
     }
 
     const content = payload.content || '';
-    const description = payload.description || '';
-    const combinedText = `${content} ${description}`.trim();
     const transferAmount = Number(payload.transferAmount) || 0;
 
-    // 1. tìm kiếm transfer code / order code qua regex hoặc code field
     const candidates: string[] = [];
-    if (payload.code) {
-      candidates.push(payload.code.trim());
-    }
 
-    // Kiểm tra NAP <code/orderCode> pattern (e.g. NAP d6yc33 or NAP CT8F2A19)
-    const napMatches = combinedText.matchAll(/NAP\s*([a-zA-Z0-9]+)/gi);
+    // Xem xét pattern NAP <code/orderCode> (e.g. NAP d6yc33 or NAP CT8F2A19)
+    const napMatches = content.matchAll(/NAP\s*([a-zA-Z0-9]+)/gi);
     for (const match of napMatches) {
-      if (match[1]) {
-        candidates.push(match[1].trim());
-      }
-    }
-
-    // Kiểm tra CTxxxxxx pattern (orderCode)
-    const ctMatches = combinedText.matchAll(/(CT[a-zA-Z0-9]{6,8})/gi);
-    for (const match of ctMatches) {
       if (match[1]) {
         candidates.push(match[1].trim());
       }
@@ -68,92 +54,64 @@ export async function handleSepayPaymentWebhook(req: Request, res: Response): Pr
 
     let matchedOrder = null;
 
-    // 2. Tìm candidate
+    // Tìm đơn hàng
     for (const code of candidates) {
-      const escaped = code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       matchedOrder = await Order.findOne({
         $or: [
-          { transferCode: { $regex: new RegExp(`^${escaped}$`, 'i') } },
-          { orderCode: { $regex: new RegExp(`^${escaped}$`, 'i') } },
+          { transferCode: code.toLowerCase() },
+          { orderCode: code.toUpperCase() },
         ],
         paymentStatus: 'pending',
       });
       if (matchedOrder) break;
     }
 
-    // Fallback để tìm kiếm trong 7 ngày gần đây nếu không tìm thấy bằng candidates
     if (!matchedOrder) {
-      const recentPendingOrders = await Order.find({
-        paymentStatus: 'pending',
-        createdAt: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
-      });
-
-      const upperText = combinedText.toUpperCase();
-      for (const order of recentPendingOrders) {
-        const tCode = order.transferCode ? order.transferCode.toUpperCase() : '';
-        const oCode = order.orderCode ? order.orderCode.toUpperCase() : '';
-
-        if ((tCode && upperText.includes(tCode)) || (oCode && upperText.includes(oCode))) {
-          matchedOrder = order;
-          break;
-        }
-      }
-    }
-
-    if (!matchedOrder) {
-      console.warn('[SePay Webhook] No matching pending order found for text:', combinedText);
+      console.warn('[SePay Webhook] Không tìm thấy đơn hàng cho:', content);
       res.status(200).json({
         success: true,
-        message: 'No matching pending order found, logged for review',
+        message: 'Không tìm thấy đơn hàng phù hợp, đã ghi lại để xem xét',
       });
       return;
     }
 
-    // Kiểm tra số tiền thanh toán (allow transferAmount >= totalPrice)
-    if (transferAmount > 0 && transferAmount < matchedOrder.totalPrice) {
+    // Check payment amount (allow transferAmount >= totalPrice)
+    if (transferAmount >= 0 && transferAmount < matchedOrder.totalPrice) {
       console.warn(
-        `[SePay Webhook] Underpaid: expected ${matchedOrder.totalPrice}, received ${transferAmount} for order ${matchedOrder.orderCode}`
+        `[SePay Webhook] Underpaid: cần ${matchedOrder.totalPrice}, nhận ${transferAmount} cho order ${matchedOrder.orderCode}`
       );
       res.status(200).json({
         success: true,
-        message: 'Underpaid transfer amount, pending manual resolution',
+        message: 'Trả tiền không đủ, đơn hàng chưa được cập nhật',
       });
       return;
     }
 
-    // Để đã trả
-    matchedOrder.paymentStatus = 'paid';
-    if (matchedOrder.orderStatus === 'pending') {
-      matchedOrder.orderStatus = 'in_progress';
-    }
-
-    // Thêm thông tin ghi chú về giao dịch SePay vào accountInfo.note
+    // Thêm payment note
     const refCode = payload.referenceCode || payload.id || 'N/A';
     const payNote = `[SePay ${payload.gateway || 'Bank'} Ref: ${refCode} - ${transferAmount}đ]`;
-    matchedOrder.accountInfo = matchedOrder.accountInfo || {
-      inGameAccount: '',
-      inGamePassword: '',
-      inGameServer: 'VN',
-      inGameName: '',
-      note: '',
-    };
-    matchedOrder.accountInfo.note = matchedOrder.accountInfo.note
-      ? `${matchedOrder.accountInfo.note} | ${payNote}`
-      : payNote;
-
-    await matchedOrder.save();
-
+    const existingNote = matchedOrder.accountInfo?.note;
+    await Order.findOneAndUpdate(
+      { _id: matchedOrder._id, paymentStatus: 'pending' },
+      {
+        $set: {
+          paymentStatus: 'paid',
+          ...(matchedOrder.orderStatus === 'pending' && { orderStatus: 'in_progress' }),
+          'accountInfo.note': existingNote ? `${existingNote} | ${payNote}` : payNote,
+        },
+      }
+    );
     console.log(
-      `[SePay Webhook] Order ${matchedOrder.orderCode} successfully updated to 'paid' and 'in_progress'`
+      `[SePay Webhook] Order ${matchedOrder.orderCode} được cập nhật sang trạng thái thành 'paid' và 'in_progress'`
     );
 
     res.status(200).json({
       success: true,
-      message: 'Payment processed and order updated successfully',
+      message: 'Thanh toán thành công và đơn hàng được cập nhật',
       orderCode: matchedOrder.orderCode,
     });
   } catch (error) {
     console.error('[SePay Webhook Error]:', error);
-    res.status(500).json({ success: false, message: 'Internal server error processing webhook' });
+    res.status(500).json({ success: false, message: 'Lỗi hệ thống khi xử lý webhook' });
   }
 }
