@@ -1,14 +1,49 @@
-import type { Request, Response, NextFunction } from "express";
-import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { User } from "../models/User.js";
-import type { RegisterRequestBody, LoginRequestBody } from "../types/index.js";
+import type { Request, Response, NextFunction } from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { User, type IUser } from '../models/User.js';
+import type {
+  RegisterRequestBody,
+  LoginRequestBody,
+  RefreshTokenRequestBody,
+  LogoutRequestBody,
+  AuthJwtPayload
+} from '../types/index.js';
+
+export interface TokenPair {
+  accessToken: string;
+  refreshToken: string;
+}
 
 export class AuthController {
+  public static generateTokens(user: IUser): TokenPair {
+    const accessSecret = process.env.JWT_SECRET || 'default_jwt_secret';
+    const refreshSecret = process.env.JWT_REFRESH_SECRET || `${accessSecret}_refresh`;
+    const accessExpiresIn = (process.env.JWT_ACCESS_EXPIRES_IN || '1d') as any;
+    const refreshExpiresIn = (process.env.JWT_REFRESH_EXPIRES_IN || '7d') as any;
+
+    const accessPayload: AuthJwtPayload = {
+      id: user._id.toString(),
+      role: user.role,
+      type: 'access'
+    };
+
+    const refreshPayload: AuthJwtPayload = {
+      id: user._id.toString(),
+      role: user.role,
+      type: 'refresh'
+    };
+
+    const accessToken = jwt.sign(accessPayload, accessSecret, { expiresIn: accessExpiresIn });
+    const refreshToken = jwt.sign(refreshPayload, refreshSecret, { expiresIn: refreshExpiresIn });
+
+    return { accessToken, refreshToken };
+  }
+
   public static async register(
     req: Request<Record<string, never>, unknown, RegisterRequestBody>,
     res: Response,
-    next: NextFunction,
+    next: NextFunction
   ): Promise<void> {
     try {
       const { name, email, password, phoneNumber } = req.body;
@@ -16,7 +51,7 @@ export class AuthController {
       if (!name || !email || !password) {
         res.status(400).json({
           success: false,
-          message: "Họ tên, email và mật khẩu là bắt buộc",
+          message: 'Họ tên, email và mật khẩu là bắt buộc'
         });
         return;
       }
@@ -24,18 +59,16 @@ export class AuthController {
       if (password.length < 6) {
         res.status(400).json({
           success: false,
-          message: "Mật khẩu phải có tối thiểu 6 ký tự",
+          message: 'Mật khẩu phải có tối thiểu 6 ký tự'
         });
         return;
       }
 
-      const existingUser = await User.findOne({
-        email: email.toLowerCase().trim(),
-      });
+      const existingUser = await User.findOne({ email: email.toLowerCase().trim() });
       if (existingUser) {
         res.status(400).json({
           success: false,
-          message: "Email này đã được sử dụng",
+          message: 'Email này đã được sử dụng'
         });
         return;
       }
@@ -48,38 +81,36 @@ export class AuthController {
         email: email.toLowerCase().trim(),
         password: hashedPassword,
         phoneNumber: phoneNumber ? phoneNumber.trim() : null,
-        role: "client",
+        role: 'client'
       });
 
-      const jwtSecret = process.env.JWT_SECRET || "default_jwt_secret";
-      const token = jwt.sign(
-        {
-          id: newUser._id.toString(),
-          role: newUser.role,
-        },
-        jwtSecret,
-        { expiresIn: "7d" },
-      );
+      // Generate Access & Refresh tokens
+      const { accessToken, refreshToken } = AuthController.generateTokens(newUser);
+      newUser.refreshToken = refreshToken;
+      await newUser.save();
 
       res.status(201).json({
         success: true,
-        token,
+        accessToken,
+        refreshToken,
+        token: accessToken,
         user: {
           id: newUser._id.toString(),
           name: newUser.name,
           email: newUser.email,
           role: newUser.role,
-          phoneNumber: newUser.phoneNumber,
-        },
+          phoneNumber: newUser.phoneNumber
+        }
       });
     } catch (error) {
       next(error);
     }
   }
+
   public static async login(
     req: Request<Record<string, never>, unknown, LoginRequestBody>,
     res: Response,
-    next: NextFunction,
+    next: NextFunction
   ): Promise<void> {
     try {
       const { email, password } = req.body;
@@ -87,7 +118,7 @@ export class AuthController {
       if (!email || !password) {
         res.status(400).json({
           success: false,
-          message: "Vui lòng cung cấp email và mật khẩu",
+          message: 'Vui lòng cung cấp email và mật khẩu'
         });
         return;
       }
@@ -96,7 +127,7 @@ export class AuthController {
       if (!user || !user.password) {
         res.status(401).json({
           success: false,
-          message: "Email hoặc mật khẩu không chính xác",
+          message: 'Email hoặc mật khẩu không chính xác'
         });
         return;
       }
@@ -105,64 +136,181 @@ export class AuthController {
       if (!isMatch) {
         res.status(401).json({
           success: false,
-          message: "Email hoặc mật khẩu không chính xác",
+          message: 'Email hoặc mật khẩu không chính xác'
         });
         return;
       }
 
-      const jwtSecret = process.env.JWT_SECRET || "default_jwt_secret";
-      const token = jwt.sign(
-        {
-          id: user._id.toString(),
-          role: user.role,
-        },
-        jwtSecret,
-        { expiresIn: "7d" },
-      );
+      // Generate Access & Refresh tokens
+      const { accessToken, refreshToken } = AuthController.generateTokens(user);
+      user.refreshToken = refreshToken;
+      await user.save();
 
       res.status(200).json({
         success: true,
-        token,
+        accessToken,
+        refreshToken,
+        token: accessToken,
+        user: {
+          id: user._id.toString(),
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          phoneNumber: user.phoneNumber
+        }
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
+  public static async refreshToken(
+    req: Request<Record<string, never>, unknown, RefreshTokenRequestBody>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const rawToken = req.body?.refreshToken || req.headers['x-refresh-token'];
+      const refreshToken = typeof rawToken === 'string' ? rawToken.trim() : '';
+
+      if (!refreshToken) {
+        res.status(400).json({
+          success: false,
+          code: 'REFRESH_TOKEN_REQUIRED',
+          message: 'Refresh token là bắt buộc'
+        });
+        return;
+      }
+
+      const accessSecret = process.env.JWT_SECRET || 'default_jwt_secret';
+      const refreshSecret = process.env.JWT_REFRESH_SECRET || `${accessSecret}_refresh`;
+
+      let decoded: AuthJwtPayload;
+      try {
+        decoded = jwt.verify(refreshToken, refreshSecret) as AuthJwtPayload;
+      } catch {
+        res.status(401).json({
+          success: false,
+          code: 'INVALID_REFRESH_TOKEN',
+          message: 'Refresh token không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.'
+        });
+        return;
+      }
+
+      if (decoded.type && decoded.type !== 'refresh') {
+        res.status(401).json({
+          success: false,
+          code: 'INVALID_TOKEN_TYPE',
+          message: 'Token cung cấp không phải là Refresh Token'
+        });
+        return;
+      }
+
+      const user = await User.findById(decoded.id);
+      if (!user) {
+        res.status(404).json({
+          success: false,
+          message: 'Người dùng không tồn tại'
+        });
+        return;
+      }
+
+      // Kiểm tra xem refresh token có khớp với token được lưu trong cơ sở dữ liệu không
+      if (user.refreshToken && user.refreshToken !== refreshToken) {
+        // Potential reuse attack detected: invalidate token
+        user.refreshToken = null;
+        await user.save();
+        res.status(403).json({
+          success: false,
+          code: 'TOKEN_REUSE_DETECTED',
+          message: 'Phát hiện phiên đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.'
+        });
+        return;
+      }
+
+      // Generate new token pair (Token Rotation)
+      const newTokens = AuthController.generateTokens(user);
+      user.refreshToken = newTokens.refreshToken;
+      await user.save();
+
+      res.status(200).json({
+        success: true,
+        accessToken: newTokens.accessToken,
+        refreshToken: newTokens.refreshToken,
+        token: newTokens.accessToken // Backward compatibility
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
+  public static async logout(
+    req: Request<Record<string, never>, unknown, LogoutRequestBody>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const userId = req.user?.id;
+      const rawToken = req.body?.refreshToken;
+      const refreshToken = typeof rawToken === 'string' ? rawToken.trim() : '';
+
+      if (userId) {
+        await User.findByIdAndUpdate(userId, { refreshToken: null });
+      } else if (refreshToken) {
+        await User.findOneAndUpdate({ refreshToken }, { refreshToken: null });
+      }
+
+      res.status(200).json({
+        success: true,
+        message: 'Đăng xuất thành công'
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getMe(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      if (!req.user) {
+        res.status(401).json({
+          success: false,
+          message: 'Chưa đăng nhập'
+        });
+        return;
+      }
+
+      const user = await User.findById(req.user.id).select('-password');
+      if (!user) {
+        res.status(404).json({
+          success: false,
+          message: 'Không tìm thấy người dùng'
+        });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
         user: {
           id: user._id.toString(),
           name: user.name,
           email: user.email,
           role: user.role,
           phoneNumber: user.phoneNumber,
-        },
+          googleId: user.googleId,
+          createdAt: user.createdAt,
+          updatedAt: user.updatedAt
+        }
       });
     } catch (error) {
       next(error);
     }
   }
-  public static async getMe(
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ): Promise<void> {
-    try {
-        if(!req.user){
-            res.status(401).json({
-                success: false,
-                message: "Yêu cầu xác thực tài khoản"
-            });
-            return;
-        }
-        const user = await User.findById(req.user.id).select('-password');
-        if(!user){
-            res.status(404).json({
-                success: false,
-                message: "Người dùng không tồn tại"
-            });
-            return;
-        }
-        res.status(200).json({
-            success: true,
-            user
-        });
-    } catch (error) {
-        next(error);
-    }
-  }
 }
+
 export default AuthController;

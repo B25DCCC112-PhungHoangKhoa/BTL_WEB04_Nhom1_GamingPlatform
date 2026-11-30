@@ -149,7 +149,6 @@ export class OrderController {
           inGamePassword: accountInfo.inGamePassword,
           inGameServer: accountInfo.inGameServer ? accountInfo.inGameServer.trim() : 'VN',
           inGameName: accountInfo.inGameName ? accountInfo.inGameName.trim() : '',
-          contactPhone: accountInfo.contactPhone ? accountInfo.contactPhone.trim() : '',
           note: accountInfo.note ? accountInfo.note.trim() : ''
         },
         basePrice: priceResult.basePrice,
