@@ -101,7 +101,6 @@ export interface CreateOrderRequestBody {
     inGamePassword: string;
     inGameServer?: string;
     inGameName?: string;
-    contactPhone?: string;
     note?: string;
   };
   paymentMethod?: 'VIETQR' | 'MOCK_CARD';
