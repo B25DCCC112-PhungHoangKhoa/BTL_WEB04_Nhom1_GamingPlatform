@@ -74,6 +74,9 @@ export interface LoginRequestBody {
   email: string;
   password: string;
 }
+export interface GoogleAuthRequestBody {
+  credential: string;
+}
 export interface AuthJwtPayload {
   id: string;
   role: 'client' | 'admin';
