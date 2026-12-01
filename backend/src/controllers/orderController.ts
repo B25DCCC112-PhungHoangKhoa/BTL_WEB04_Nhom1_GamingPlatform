@@ -71,15 +71,14 @@ export class OrderController {
     res: Response,
     next: NextFunction
   ): Promise<void> {
+    if (!req.user) {
+      res.status(401).json({
+        success: false,
+        message: 'Chưa đăng nhập'
+      });
+      return;
+    }
     try {
-      if (!req.user) {
-        res.status(401).json({
-          success: false,
-          message: 'Chưa đăng nhập'
-        });
-        return;
-      }
-
       const {
         serviceId,
         startRankTierId,
@@ -122,7 +121,7 @@ export class OrderController {
       let isUnique = false;
       let attempts = 0;
       while (!isUnique && attempts < 10) {
-        const existing = await Order.findOne({ orderCode });
+        const existing = await Order.exists({ orderCode });
         if (!existing) {
           isUnique = true;
         } else {
