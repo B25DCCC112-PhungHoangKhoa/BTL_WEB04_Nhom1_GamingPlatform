@@ -80,12 +80,12 @@ axiosClient.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
 
-    // Ignore if not a 401 or if originalRequest does not exist
+    // Bỏ qua nếu không phải lỗi 401 hoặc không có originalRequest
     if (!error.response || error.response.status !== 401 || !originalRequest) {
       return Promise.reject(error);
     }
 
-    // Do not attempt refresh on auth endpoints (login, register, refresh, logout)
+    // Không refrsh ở các endpoints
     const url = originalRequest.url || '';
     if (
       url.includes('/auth/login') ||
@@ -95,7 +95,7 @@ axiosClient.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // If already retried once and still 401, prevent infinite loop
+    // Nếu đã retry trước đó, trannhs lặp vô hạn, xử lý thất bại
     if (originalRequest._retry) {
       handleAuthFailure();
       return Promise.reject(error);
@@ -109,7 +109,7 @@ axiosClient.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // If already currently refreshing, queue this request
+    // Nếu đang refresh token, thêm request vào hàng đợi và chờ
     if (isRefreshing) {
       return new Promise<string>((resolve, reject) => {
         failedQueue.push({ resolve, reject });
@@ -127,7 +127,7 @@ axiosClient.interceptors.response.use(
     isRefreshing = true;
 
     try {
-      // Call refresh API with raw axios instance to prevent interceptor loops
+      // Gọi API refresh token
       const refreshResponse = await axios.post<{
         success: boolean;
         accessToken: string;
@@ -144,13 +144,13 @@ axiosClient.interceptors.response.use(
         throw new Error('Không nhận được Access Token mới');
       }
 
-      // Update tokens in storage
+      // Cập nhật token trong authStore và localStorage
       updateStoredTokens(newAccessToken, newRefreshToken);
 
-      // Process any requests waiting in the queue
+      // Xử lý các request trong hàng đợi
       processQueue(null, newAccessToken);
 
-      // Retry the original request
+      // Thử lại request gốc với access token mới
       if (originalRequest.headers) {
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
       }
@@ -165,7 +165,7 @@ axiosClient.interceptors.response.use(
   }
 );
 
-// Clear storage & redirect if on protected paths
+// Xoa thông tin xác thực và chuyển hướng người dùng về trang đăng nhập
 function handleAuthFailure() {
   useAuthStore.setState({
     user: null,
