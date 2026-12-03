@@ -65,7 +65,7 @@ export const RegisterPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-orange-600" />
               Họ Và Tên
             </label>
@@ -80,7 +80,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-orange-600" />
               Địa Chỉ Email
             </label>
@@ -95,7 +95,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-orange-600" />
               Mật Khẩu
             </label>
@@ -110,7 +110,7 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+            <label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-emerald-600" />
               Số Điện Thoại (Không bắt buộc)
             </label>
