@@ -18,7 +18,8 @@ import { useAuthStore } from '../../store/useAuthStore';
 import ThemeToggle from './ThemeToggle';
 
 export const AdminLayout: React.FC = () => {
-  const { user, logout } = useAuthStore();
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);

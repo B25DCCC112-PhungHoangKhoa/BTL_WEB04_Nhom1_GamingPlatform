@@ -220,7 +220,6 @@ export class AuthController {
 
       // Kiểm tra xem refresh token có khớp với token được lưu trong cơ sở dữ liệu không
       if (user.refreshToken && user.refreshToken !== refreshToken) {
-        // Potential reuse attack detected: invalidate token
         user.refreshToken = null;
         await user.save();
         res.status(403).json({

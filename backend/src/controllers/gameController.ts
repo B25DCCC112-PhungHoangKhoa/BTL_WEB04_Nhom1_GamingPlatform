@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { Game } from "../models/Game.js";
 import { Service } from "../models/Service.js";
+import RankTier from "../models/RankTier.js";
 import { CloudinaryService } from "../config/cloudinary.js";
 import type {
   CreateGameRequestBody,
@@ -217,6 +218,16 @@ export class GameController {
       }
 
       if (permanent) {
+        const existingService = await Service.exists({ gameId: id });
+        const existingRankTier = await RankTier.exists({ gameId: id });
+        if (existingService || existingRankTier) {
+          res.status(400).json({
+            success: false,
+            message:
+              "Không thể xóa game vĩnh viễn vì vẫn còn dịch vụ hoặc rank tier liên quan",
+          });
+          return;
+        };
         await Game.findByIdAndDelete(id);
         res.status(200).json({
           success: true,

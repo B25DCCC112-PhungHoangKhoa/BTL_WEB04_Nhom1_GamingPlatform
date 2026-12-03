@@ -1,6 +1,7 @@
 import axios, { type AxiosRequestConfig, type InternalAxiosRequestConfig } from 'axios';
+import { useAuthStore } from '../store/useAuthStore';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
 
 export const axiosClient = axios.create({
   baseURL,
@@ -10,7 +11,7 @@ export const axiosClient = axios.create({
   timeout: 20000,
 });
 
-// Helper to read stored auth state from localStorage
+// Helper đọc auth state từ localStorage (dùng trong interceptor)
 const getStoredAuth = () => {
   try {
     const authData = localStorage.getItem('auth-storage');
@@ -21,24 +22,29 @@ const getStoredAuth = () => {
   }
 };
 
-// Helper to update stored tokens in localStorage
+// Helper cập nhật tokens trong authStore và localStorage
 const updateStoredTokens = (accessToken: string, refreshToken: string) => {
   try {
-    const raw = localStorage.getItem('auth-storage');
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (parsed && parsed.state) {
-      parsed.state.token = accessToken;
-      parsed.state.refreshToken = refreshToken;
-      parsed.state.isAuthenticated = true;
-      localStorage.setItem('auth-storage', JSON.stringify(parsed));
-    }
+    useAuthStore.getState().setTokens(accessToken, refreshToken);
   } catch {
-    // Ignore error
+    // Fallback cập nhật trực tiếp vào localStorage nếu không thể truy cập store
+    try {
+      const raw = localStorage.getItem('auth-storage');
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.state) {
+        parsed.state.token = accessToken;
+        parsed.state.refreshToken = refreshToken;
+        parsed.state.isAuthenticated = true;
+        localStorage.setItem('auth-storage', JSON.stringify(parsed));
+      }
+    } catch {
+      // Bỏ qua nếu không thể cập nhật localStorage, tránh crash ứng dụng
+    }
   }
 };
 
-// Request Interceptor: Attach Access Token if available
+// Request Interceptor: gán Authorization header nếu có access token
 axiosClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const auth = getStoredAuth();
@@ -50,7 +56,7 @@ axiosClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Variables for managing the refresh token queue
+// Biến để theo dõi trạng thái refresh token và hàng đợi các request bị 401
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (token: string) => void;
@@ -68,7 +74,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue = [];
 };
 
-// Response Interceptor: Handle 401 & Automatic Refresh Token
+// Response Interceptor: Xử lý lỗi 401, refresh token và retry request
 axiosClient.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -161,13 +167,21 @@ axiosClient.interceptors.response.use(
 
 // Clear storage & redirect if on protected paths
 function handleAuthFailure() {
+  useAuthStore.setState({
+    user: null,
+    token: null,
+    refreshToken: null,
+    isAuthenticated: false,
+    isLoading: false,
+  });
+  localStorage.removeItem('auth-storage');
+
   const currentPath = window.location.pathname;
   if (
     currentPath.startsWith('/checkout') ||
     currentPath.startsWith('/orders') ||
     currentPath.startsWith('/admin')
   ) {
-    localStorage.removeItem('auth-storage');
     window.location.href = '/login';
   }
 }

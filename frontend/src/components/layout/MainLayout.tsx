@@ -14,7 +14,9 @@ import { useAuthStore } from '../../store/useAuthStore';
 import ThemeToggle from './ThemeToggle';
 
 export const MainLayout: React.FC = () => {
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

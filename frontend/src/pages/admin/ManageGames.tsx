@@ -117,7 +117,18 @@ export const ManageGames: React.FC = () => {
       setSubmitting(false);
     }
   };
-
+  const handleIsActiveChange = async (gameId: string) => {
+    try {
+      await axiosClient.put(`/admin/games/${gameId}`, { isActive: true });
+      setLoading(true);
+      setRefreshToken((token) => token + 1);
+    } catch (err: unknown) {
+      alert(
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+          'Lỗi khi cập nhật trạng thái game'
+      );
+    }
+  }
   const handleDelete = async (gameId: string, permanent = false) => {
     const confirmMsg = permanent
       ? 'Bạn có chắc chắn muốn XÓA VĨNH VIỄN game này? Tất cả các bậc rank liên quan có thể bị ảnh hưởng!'
@@ -129,8 +140,12 @@ export const ManageGames: React.FC = () => {
       await axiosClient.delete(`/admin/games/${gameId}${permanent ? '?permanent=true' : ''}`);
       setLoading(true);
       setRefreshToken((token) => token + 1);
-    } catch {
-      alert('Không thể thực hiện xóa game!');
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        alert((err as { response?: { data?: { message?: string } } })?.response?.data?.message);
+      } else {
+        alert('Lỗi khi xóa game');
+      }
     }
   };
 
@@ -215,7 +230,7 @@ export const ManageGames: React.FC = () => {
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
                       <button
-                        onClick={() => handleDelete(g._id, false)}
+                        onClick={() => (g.isActive? handleDelete(g._id, false) : handleIsActiveChange(g._id))}
                         className="p-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 transition-colors"
                         title={g.isActive ? 'Khóa game' : 'Mở lại'}
                       >
