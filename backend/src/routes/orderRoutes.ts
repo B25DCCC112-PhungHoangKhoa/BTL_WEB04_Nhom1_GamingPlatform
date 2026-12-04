@@ -14,6 +14,7 @@ router.get('/:id/payment-status', OrderController.getPaymentStatus);
 router.post('/', AuthMiddleware.verifyToken, OrderController.createOrder);
 router.get('/my-orders', AuthMiddleware.verifyToken, OrderController.getMyOrders);
 router.get('/:id', AuthMiddleware.verifyToken, OrderController.getOrderById);
+router.get('/order-code/:orderCode', AuthMiddleware.verifyToken, OrderController.getOrderIdbyOrderCode);
 router.patch('/:id/refund-info', AuthMiddleware.verifyToken, OrderController.updateRefundInfo);
 
 export default router;

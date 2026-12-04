@@ -232,6 +232,29 @@ export class OrderController {
       next(error);
     }
   }
+  public static async getOrderIdbyOrderCode(
+    req: Request<{ orderCode: string }>,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const { orderCode } = req.params;
+      const order = await Order.findOne({ orderCode: orderCode.toUpperCase() }).select('_id');
+      if (!order) {
+        res.status(404).json({
+          success: false,
+          message: 'Không tìm thấy đơn hàng'
+        });
+        return;
+      }
+      res.status(200).json({
+        success: true,
+        orderId: order._id
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 
   public static async getOrderById(
     req: Request<{ id: string }>,

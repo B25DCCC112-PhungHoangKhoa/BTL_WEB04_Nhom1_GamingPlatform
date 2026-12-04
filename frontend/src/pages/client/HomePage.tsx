@@ -163,12 +163,20 @@ export const HomePage: React.FC = () => {
     return games.find((g) => g._id === service.gameId);
   };
 
-  const handleTrackOrder = (e: React.FormEvent) => {
+  const handleTrackOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!orderSearchCode.trim()) return;
-    const clean = orderSearchCode.trim();
-    navigate(`/orders/${clean}`);
-  };
+    try {
+      setLoading(true);
+      if (!orderSearchCode.trim()) return;
+      const clean = orderSearchCode.trim();
+      const res = await axiosClient.get<{ success: boolean; orderId?: string }>(`/orders/order-code/${clean}`)
+      navigate(`/orders/${res.data.orderId}`);
+    } catch {
+      navigate('/orders/not-found');
+    } finally {
+      setLoading(false);
+    }
+};
 
   // Real review stats calculated from authentic database reviews
   const averageRating =
