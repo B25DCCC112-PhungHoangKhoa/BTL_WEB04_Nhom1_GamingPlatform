@@ -427,7 +427,9 @@ export const ManageOrders: React.FC = () => {
                   <option value="pending">Chờ Tiếp Nhận (pending)</option>
                   <option value="in_progress">Đang Cày Rank (in_progress)</option>
                   <option value="completed">Đã Hoàn Thành (completed)</option>
-                  <option value="canceled">Hủy Đơn (canceled)</option>
+                  {selectedOrder.paymentStatus === 'paid' && (
+                    <option value="canceled">Hủy Đơn (canceled)</option>)}
+
                 </select>
               </div>
 
