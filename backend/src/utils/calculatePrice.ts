@@ -54,7 +54,7 @@ export class PriceCalculator {
 
     const basePrice = intermediateTiers.reduce((sum, tier) => sum + tier.costToNext, 0);
 
-    // Calculate options multiplier: Express (+35%), Pick Hero (+25%)
+    // Tính hệ số nhân cho tùy chọn mở rộng: Cày siêu tốc (+35%), Chỉ định tướng (+25%)
     let multiplier = 1.0;
     const appliedOptions: Array<{
       key: string;

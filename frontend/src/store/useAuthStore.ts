@@ -5,8 +5,8 @@ import type { IUser, LoginPayload, RegisterPayload, AuthResponse } from '../type
 
 interface AuthState {
   user: IUser | null;
-  token: string | null; // Access Token
-  refreshToken: string | null; // Refresh Token
+  token: string | null; // Mã truy cập (Access Token)
+  refreshToken: string | null; // Mã làm mới (Refresh Token)
   isAuthenticated: boolean;
   isLoading: boolean;
   setTokens: (accessToken: string, refreshToken: string) => void;
@@ -113,7 +113,7 @@ export const useAuthStore = create<AuthState>()(
             await axiosClient.post('/auth/logout', { refreshToken });
           }
         } catch {
-          // Ignore network errors on logout
+          // Bỏ qua lỗi mạng khi đăng xuất
         } finally {
           set({
             user: null,

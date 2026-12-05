@@ -42,9 +42,9 @@ export const AdminLayout: React.FC = () => {
 
   return (
     <div className="admin-layout min-h-screen bg-gaming-dark text-slate-100 flex font-sans">
-      {/* Sidebar Desktop */}
+      {/* Thanh bên (Sidebar) trên máy tính */}
       <aside className="hidden lg:flex flex-col w-64 bg-gaming-card border-r border-gaming-border">
-        {/* Brand */}
+        {/* Thương hiệu */}
         <div className="h-16 px-6 flex items-center gap-3 border-b border-gaming-border">
           <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
             <ShieldCheck className="w-5 h-5" />
@@ -57,7 +57,7 @@ export const AdminLayout: React.FC = () => {
           </div>
         </div>
 
-        {/* Navigation */}
+        {/* Thanh điều hướng */}
         <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -79,7 +79,7 @@ export const AdminLayout: React.FC = () => {
           })}
         </nav>
 
-        {/* Back to Client Site & User Foot */}
+        {/* Quay lại trang khách hàng & thông tin tài khoản */}
         <div className="p-4 border-t border-gaming-border space-y-2">
           <ThemeToggle className="w-full justify-between" />
           <Link
@@ -111,7 +111,7 @@ export const AdminLayout: React.FC = () => {
         </div>
       </aside>
 
-      {/* Mobile Drawer */}
+      {/* Menu trượt trên thiết bị di động */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
@@ -168,9 +168,9 @@ export const AdminLayout: React.FC = () => {
         </div>
       )}
 
-      {/* Main Content Area */}
+      {/* Khu vực nội dung chính */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Topbar */}
+        {/* Thanh tiêu đề trên cùng (Topbar) */}
         <header className="h-16 bg-gaming-card/80 backdrop-blur-md border-b border-gaming-border px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
@@ -197,7 +197,7 @@ export const AdminLayout: React.FC = () => {
           </div>
         </header>
 
-        {/* Page Content */}
+        {/* Nội dung trang */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
           <Outlet />
         </main>

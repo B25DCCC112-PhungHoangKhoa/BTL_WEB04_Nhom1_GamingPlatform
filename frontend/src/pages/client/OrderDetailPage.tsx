@@ -27,13 +27,13 @@ export const OrderDetailPage: React.FC = () => {
   const [loadedOrderId, setLoadedOrderId] = useState<string | undefined>();
   const [refreshToken, setRefreshToken] = useState(0);
 
-  // Show/Hide Game Password
+  // Hiện/Ẩn mật khẩu tài khoản game
   const [showPassword, setShowPassword] = useState(false);
 
-  // VietQR Modal
+  // Hộp thoại thanh toán VietQR
   const [qrModalOpen, setQrModalOpen] = useState(false);
 
-  // Refund Form State
+  // Trạng thái biểu mẫu yêu cầu hoàn tiền
   const [refundForm, setRefundForm] = useState({
     bankName: '',
     accountNumber: '',
@@ -43,7 +43,7 @@ export const OrderDetailPage: React.FC = () => {
   const [refundSuccessMsg, setRefundSuccessMsg] = useState<string | null>(null);
   const [refundErrorMsg, setRefundErrorMsg] = useState<string | null>(null);
 
-  // Review Form State
+  // Trạng thái biểu mẫu đánh giá đơn hàng
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -86,7 +86,7 @@ export const OrderDetailPage: React.FC = () => {
     return () => controller.abort();
   }, [id, refreshToken]);
 
-  // Handle Client Submitting Refund Bank Account Info
+  // Xử lý khách hàng gửi thông tin tài khoản ngân hàng nhận hoàn tiền
   const handleRefundSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!id) return;
@@ -118,7 +118,7 @@ export const OrderDetailPage: React.FC = () => {
     }
   };
 
-  // Handle Client Submitting Review for Completed Order
+  // Xử lý khách hàng gửi đánh giá cho đơn hàng đã hoàn thành
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!order) return;
@@ -196,7 +196,7 @@ export const OrderDetailPage: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Top Header */}
+      {/* Thanh tiêu đề trên cùng */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <Link
@@ -230,7 +230,7 @@ export const OrderDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* VietQR Trigger Button */}
+        {/* Nút mở hộp thoại thanh toán VietQR */}
         {order.paymentStatus === 'pending' && order.qrUrl && (
           <button
             onClick={() => setQrModalOpen(true)}
@@ -242,11 +242,11 @@ export const OrderDetailPage: React.FC = () => {
         )}
       </div>
 
-      {/* Main Details Grid */}
+      {/* Lưới chi tiết chính */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 7 Columns: Order Info & In-game Account */}
+        {/* 7 cột bên trái: Thông tin đơn hàng & Tài khoản game */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Order Configuration Card */}
+          {/* Thẻ cấu hình đơn hàng */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm">
             <h3 className="text-sm font-bold text-slate-900 pb-3 border-b border-slate-200">
               Chi tiết chặng cày rank
@@ -298,7 +298,7 @@ export const OrderDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* In-game Account Card */}
+          {/* Thẻ thông tin tài khoản game */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm">
             <h3 className="text-sm font-bold text-slate-900 pb-3 border-b border-slate-200 flex items-center justify-between">
               <span>Thông tin tài khoản bàn giao</span>
@@ -354,9 +354,9 @@ export const OrderDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right 5 Columns: Dynamic Actions (Proof, Refund, or Review) */}
+        {/* 5 cột bên phải: Hành động theo trạng thái (Ảnh bàn giao, Hoàn tiền hoặc Đánh giá) */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Case 1: Order Completed -> Show Proof Image & Review Form */}
+          {/* Trường hợp 1: Đơn đã hoàn thành -> Hiện ảnh bàn giao & biểu mẫu đánh giá */}
           {order.orderStatus === 'completed' && (
             <div className="bg-white border border-emerald-200 rounded-3xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center gap-2 text-emerald-700 font-black text-sm">
@@ -364,7 +364,7 @@ export const OrderDetailPage: React.FC = () => {
                 Đơn Hàng Đã Hoàn Thành Xuất Sắc!
               </div>
 
-              {/* Proof Image */}
+              {/* Ảnh bằng chứng bàn giao */}
               {order.proofImage ? (
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-slate-700 block flex items-center gap-1.5">
@@ -386,7 +386,7 @@ export const OrderDetailPage: React.FC = () => {
                 <p className="text-xs text-slate-400 italic">Booster chưa cập nhật ảnh bằng chứng.</p>
               )}
 
-              {/* Review Form */}
+              {/* Biểu mẫu đánh giá */}
               <div className="pt-4 border-t border-slate-200">
                 <h4 className="text-xs font-bold text-slate-900 mb-2">
                   Đánh giá dịch vụ của booster
@@ -404,7 +404,7 @@ export const OrderDetailPage: React.FC = () => {
                       <p className="text-xs text-rose-600">{reviewErrorMsg}</p>
                     )}
 
-                    {/* Star selection */}
+                    {/* Chọn số sao */}
                     <div>
                       <span className="text-xs text-slate-500 block mb-1">Số sao chấm điểm:</span>
                       <div className="flex items-center gap-1.5">
@@ -426,7 +426,7 @@ export const OrderDetailPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Comment */}
+                    {/* Nội dung bình luận */}
                     <textarea
                       rows={3}
                       required
@@ -456,7 +456,7 @@ export const OrderDetailPage: React.FC = () => {
             </div>
           )}
 
-          {/* Case 2: Order Canceled -> Show Cancel Reason & Refund Form */}
+          {/* Trường hợp 2: Đơn đã hủy -> Hiện lý do hủy & biểu mẫu hoàn tiền */}
           {order.orderStatus === 'canceled' && (
             <div className="bg-white border border-rose-200 rounded-3xl p-6 space-y-4 shadow-sm">
               <div className="flex items-center gap-2 text-rose-600 font-bold text-sm">
@@ -471,7 +471,7 @@ export const OrderDetailPage: React.FC = () => {
                 </div>
               )}
 
-              {/* Refund Info Section */}
+              {/* Khu vực thông tin hoàn tiền */}
               <div className="pt-2">
                 <h4 className="text-xs font-bold text-slate-900 mb-1">
                   Thông tin nhận tiền hoàn trả (100%)
@@ -574,7 +574,7 @@ export const OrderDetailPage: React.FC = () => {
             </div>
           )}
 
-          {/* Case 3: Order Pending / In Progress instructions */}
+          {/* Trường hợp 3: Hướng dẫn khi đơn đang chờ hoặc đang thực hiện */}
           {(order.orderStatus === 'pending' || order.orderStatus === 'in_progress') && (
             <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-3 shadow-sm">
               <h4 className="text-xs font-bold text-slate-900 flex items-center gap-2">
@@ -591,7 +591,7 @@ export const OrderDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* VietQR Modal */}
+      {/* Hộp thoại thanh toán VietQR */}
       {order.qrUrl && (
         <VietQRModal
           isOpen={qrModalOpen}

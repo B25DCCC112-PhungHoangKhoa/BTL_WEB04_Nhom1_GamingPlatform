@@ -38,19 +38,19 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
 }) => {
   const navigate = useNavigate();
 
-  // Bank config defaults
+  // Cấu hình ngân hàng mặc định
   const bankName = bankInfo?.bankName || 'BIDV';
   const accountHolder = bankInfo?.accountHolder || 'NGUYEN TUAN VINH';
   const accountNumber = bankInfo?.accountNumber || '1210512384';
   const branch = bankInfo?.branch || 'Thành phố Lào Cai';
 
-  // Resolved transfer code & message
+  // Mã chuyển khoản và nội dung chuyển khoản sau khi chuẩn hóa
   const resolvedCode =
     transferCode ||
     (orderCode.startsWith('CT') ? orderCode.slice(2).toLowerCase() : orderCode.toLowerCase());
   const transferMessage = initialTransferMsg || `NAP ${resolvedCode}`;
 
-  // Fallback QR URL with compact2 template
+  // URL QR dự phòng theo mẫu compact2
   const qrUrl =
     initialQrUrl ||
     `https://img.vietqr.io/image/970418-${accountNumber}-compact2.png?amount=${totalPrice}&addInfo=${encodeURIComponent(
@@ -60,7 +60,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
   const [isPaid, setIsPaid] = useState<boolean>(false);
   const [isChecking, setIsChecking] = useState<boolean>(false);
 
-  // Copy states
+  // Trạng thái sao chép (copy)
   const [copiedAccount, setCopiedAccount] = useState<boolean>(false);
   const [copiedMessage, setCopiedMessage] = useState<boolean>(false);
   const [copiedAmount, setCopiedAmount] = useState<boolean>(false);
@@ -75,7 +75,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
     }
   }, [navigate, onComplete, orderId]);
 
-  // Polling payment status every 3 seconds
+  // Kiểm tra trạng thái thanh toán định kỳ mỗi 3 giây
   useEffect(() => {
     const target = orderId || orderCode;
     if (!target || isPaid) return;
@@ -95,7 +95,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
           }
         }
       } catch {
-        // Silently catch polling errors
+        // Bỏ qua lỗi mạng tạm thời khi polling
       } finally {
         if (isMounted) setIsChecking(false);
       }
@@ -149,9 +149,9 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
         )}
       </div>
 
-      {/* Main Grid: Left Column VietQR Image, Right Column Instructions */}
+      {/* Lưới chính: Cột trái ảnh VietQR, Cột phải hướng dẫn */}
       <div className="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        {/* Left Column: VietQR Image */}
+        {/* Cột trái: Ảnh mã VietQR */}
         <div className="md:col-span-5 flex flex-col items-center justify-center">
           <div className="bg-white p-3 rounded-xl border border-slate-200 max-w-[280px] w-full relative">
             <img
@@ -166,7 +166,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
           </span>
         </div>
 
-        {/* Right Column: Step-by-step instructions */}
+        {/* Cột phải: Hướng dẫn thanh toán từng bước */}
         <div className="md:col-span-7 space-y-4 text-xs sm:text-sm">
           <h3 className="font-bold text-slate-900 text-sm sm:text-base border-b border-slate-200 pb-2">
             Thực hiện theo hướng dẫn sau để thanh toán:
@@ -229,7 +229,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
                 </div>
               </div>
 
-              {/* Bank Metadata Table / Box */}
+              {/* Khung thông tin tài khoản ngân hàng */}
               <div className="ml-0 sm:ml-5 mt-2 bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500 font-medium">Ngân hàng:</span>
@@ -273,7 +273,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
         </div>
       </div>
 
-      {/* Card Footer Actions */}
+      {/* Các nút thao tác cuối thẻ */}
       <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-medium">
           {isPaid ? (
@@ -311,7 +311,7 @@ export const VietQRPaymentCard: React.FC<VietQRPaymentCardProps> = ({
         </div>
       </div>
 
-      {/* Success Modal Overlay */}
+      {/* Hộp thoại thông báo thanh toán thành công */}
       {isPaid && (
         <div className="absolute inset-0 z-40 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-fadeIn">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 shadow-sm animate-bounce">

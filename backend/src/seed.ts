@@ -50,7 +50,7 @@ export class DatabaseSeeder {
       console.log(`[Seed] Created Admin: ${admin.email}, Client: ${client.email}`);
 
       // ========================================================
-      // 1. SEED 6 CORE ESPORTS GAMES (Focused & Clean)
+      // 1. KHỞI TẠO DỮ LIỆU MẪU 6 TỰA GAME ESPORTS CHÍNH
       // ========================================================
       console.log('[Seed] Seeding 6 core competitive games...');
       const gamesData = [
@@ -102,7 +102,7 @@ export class DatabaseSeeder {
       const gameMap = new Map(createdGames.map((g) => [g.slug, g]));
 
       // ========================================================
-      // 2. SEED AUTHENTIC RANK TIERS FOR 6 GAMES
+      // 2. KHỞI TẠO DỮ LIỆU BẬC RANK CHO 6 TỰA GAME
       // ========================================================
       console.log('[Seed] Seeding rank tiers for each game...');
 
@@ -133,7 +133,7 @@ export class DatabaseSeeder {
         { name: 'Thách Đấu', costToNext: 380000 }
       ];
 
-      // Valorant (9 ranks)
+      // Valorant (9 bậc rank)
       const valorantTiers = [
         { name: 'Iron (Sắt)', costToNext: 35000 },
         { name: 'Bronze (Đồng)', costToNext: 45000 },
@@ -146,7 +146,7 @@ export class DatabaseSeeder {
         { name: 'Radiant (Rạng Rỡ)', costToNext: 380000 }
       ];
 
-      // CS2 (7 ranks)
+      // CS2 (7 bậc rank)
       const cs2Tiers = [
         { name: 'Silver I - Elite', costToNext: 40000 },
         { name: 'Gold Nova I - IV', costToNext: 60000 },
@@ -178,13 +178,13 @@ export class DatabaseSeeder {
         });
       }
 
-      // Insert for Valorant
+      // Thêm bậc rank cho Valorant
       const val = gameMap.get('valorant')!;
       valorantTiers.forEach((t, i) => {
         allRankTiersToInsert.push({ gameId: val._id, name: t.name, index: i, costToNext: t.costToNext });
       });
 
-      // Insert for CS2
+      // Thêm bậc rank cho CS2
       const cs = gameMap.get('cs2')!;
       cs2Tiers.forEach((t, i) => {
         allRankTiersToInsert.push({ gameId: cs._id, name: t.name, index: i, costToNext: t.costToNext });
@@ -194,7 +194,7 @@ export class DatabaseSeeder {
       console.log(`[Seed] Inserted ${allRankTiersToInsert.length} rank tiers across 6 games.`);
 
       // ========================================================
-      // 3. SEED 6 FOCUSED RANK BOOSTING SERVICES (1 PER GAME)
+      // 3. KHỞI TẠO 6 DỊCH VỤ CÀY RANK (1 DỊCH VỤ MỖI GAME)
       // ========================================================
       console.log('[Seed] Seeding 6 primary Rank Boosting services...');
 
@@ -260,7 +260,7 @@ export class DatabaseSeeder {
       console.log(`[Seed] Seeded ${servicesToCreate.length} standardized rank boosting services.`);
 
       // ========================================================
-      // 4. SEED SAMPLE REALISTIC ORDERS & REVIEWS
+      // 4. KHỞI TẠO DỮ LIỆU ĐƠN HÀNG & ĐÁNH GIÁ MẪU
       // ========================================================
       const allServices = await Service.find({}).populate('gameId');
       const lqService = allServices.find((s) => (s.gameId as unknown as { slug: string }).slug === 'lien-quan-mobile')!;
@@ -322,8 +322,8 @@ export class DatabaseSeeder {
           transferCode: 'ORDER003',
           userId: client._id,
           serviceId: valService._id,
-          startRankTierId: valTiersList[3]._id, // Gold
-          targetRankTierId: valTiersList[5]._id, // Diamond
+          startRankTierId: valTiersList[3]._id, // Vàng (Gold)
+          targetRankTierId: valTiersList[5]._id, // Kim Cương (Diamond)
           customOptions: [{ key: 'express', name: 'Cày siêu tốc (Express)', percentage: 35 }],
           accountInfo: {
             inGameAccount: 'val_player_vn',
@@ -339,7 +339,7 @@ export class DatabaseSeeder {
         })
       ]);
 
-      // Seed Reviews
+      // Khởi tạo dữ liệu đánh giá mẫu
       await Review.create({
         userId: client._id,
         serviceId: lqService._id,

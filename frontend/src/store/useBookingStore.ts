@@ -146,7 +146,7 @@ export const useBookingStore = create<BookingState>()(
           return;
         }
 
-        // Format customOptions array
+        // Định dạng mảng customOptions gửi lên server
         const selectedCustomOptionsList = Object.entries(customOptionsSelection)
           .filter(([, val]) => val.selected)
           .map(([k, val]) => ({

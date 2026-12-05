@@ -23,12 +23,12 @@ export const ManageServices: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
 
-  // Service Edit/Create Modal State
+  // Trạng thái hộp thoại thêm / sửa dịch vụ
   const [modalOpen, setModalOpen] = useState(false);
   const [editingService, setEditingService] = useState<IService | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Form Fields for Service
+  // Các trường dữ liệu biểu mẫu dịch vụ
   const [name, setName] = useState('');
   const [gameId, setGameId] = useState('');
   const [description, setDescription] = useState('');
@@ -43,7 +43,7 @@ export const ManageServices: React.FC = () => {
   const [savingOptions, setSavingOptions] = useState(false);
   const [optionsSuccessMsg, setOptionsSuccessMsg] = useState<string | null>(null);
 
-  // New Custom Option Form Fields
+  // Các trường dữ liệu biểu mẫu thêm tùy chọn mở rộng mới
   const [newOptName, setNewOptName] = useState('');
   const [newOptKey, setNewOptKey] = useState('');
   const [newOptPercentage, setNewOptPercentage] = useState<number>(10);
@@ -126,7 +126,7 @@ export const ManageServices: React.FC = () => {
     setOptionsModalOpen(true);
   };
 
-  // Add a new option to current list in modal
+  // Thêm tùy chọn mới vào danh sách hiện tại trong hộp thoại
   const handleAddNewOption = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newOptName.trim()) return;
@@ -158,20 +158,20 @@ export const ManageServices: React.FC = () => {
     setNewOptDesc('');
   };
 
-  // Delete an option from list
+  // Xóa một tùy chọn khỏi danh sách
   const handleDeleteOption = (index: number) => {
     const updated = customOptionsList.filter((_, idx) => idx !== index);
     setCustomOptionsList(updated);
   };
 
-  // Toggle active state of an option
+  // Bật/tắt trạng thái hoạt động của tùy chọn
   const handleToggleOptionActive = (index: number) => {
     const updated = [...customOptionsList];
     updated[index].isActive = !updated[index].isActive;
     setCustomOptionsList(updated);
   };
 
-  // Update percentage or name in list
+  // Cập nhật phần trăm hoặc tên tùy chọn trong danh sách
   const handleUpdateOptionField = (
     index: number,
     field: keyof ICustomOption,
@@ -263,7 +263,7 @@ export const ManageServices: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-black text-white flex items-center gap-2">
@@ -291,7 +291,7 @@ export const ManageServices: React.FC = () => {
         </div>
       )}
 
-      {/* Services Table */}
+      {/* Bảng danh sách dịch vụ */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-slate-400">Đang tải danh sách dịch vụ…</div>
@@ -390,7 +390,7 @@ export const ManageServices: React.FC = () => {
       {optionsModalOpen && selectedServiceForOptions && (
         <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn motion-reduce:animate-none">
           <div className="custom-options-dialog w-full max-w-3xl bg-gaming-card border border-cyan-500/40 rounded-3xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
-            {/* Header */}
+            {/* Tiêu đề hộp thoại */}
             <div className="flex items-start justify-between pb-3 border-b border-slate-800">
               <div>
                 <h3 className="text-lg font-black text-white flex items-center gap-2">
@@ -413,7 +413,7 @@ export const ManageServices: React.FC = () => {
               </div>
             )}
 
-            {/* List of current custom options */}
+            {/* Danh sách các tùy chọn mở rộng hiện tại */}
             <div className="space-y-3">
               <h4 className="text-xs font-bold text-white">
                 Danh sách tùy chọn hiện tại ({customOptionsList.length}):
@@ -464,7 +464,7 @@ export const ManageServices: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Controls: Percentage edit & Delete */}
+                      {/* Thao tác: Sửa phần trăm & Xóa */}
                       <div className="flex items-center gap-2 self-end sm:self-center">
                         <div className="flex items-center gap-1">
                           <label className="text-[10px] text-slate-400">%:</label>
@@ -508,7 +508,7 @@ export const ManageServices: React.FC = () => {
               )}
             </div>
 
-            {/* Add New Custom Option Form */}
+            {/* Biểu mẫu thêm tùy chọn mở rộng mới */}
             <form
               onSubmit={handleAddNewOption}
               className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3"
@@ -575,7 +575,7 @@ export const ManageServices: React.FC = () => {
                 </div>
               </div>
 
-              {/* Requires input checkbox & placeholder */}
+              {/* Ô đánh dấu yêu cầu nhập liệu & chữ gợi ý */}
               <div className="pt-2 border-t border-slate-800/80 space-y-2">
                 <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
                   <input
@@ -614,7 +614,7 @@ export const ManageServices: React.FC = () => {
               </div>
             </form>
 
-            {/* Modal Actions */}
+            {/* Các nút thao tác của hộp thoại */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
               <button
                 type="button"
@@ -713,7 +713,7 @@ export const ManageServices: React.FC = () => {
                 />
               </div>
 
-              {/* Thumbnail */}
+              {/* Ảnh đại diện */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-slate-300">
                   Ảnh Đại Diện (Thumbnail) <span className="text-rose-400">*</span>

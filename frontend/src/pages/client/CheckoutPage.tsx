@@ -41,7 +41,7 @@ export const CheckoutPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Successfully created order data to display the payment screen
+  // Dữ liệu đơn hàng vừa tạo thành công để hiển thị màn hình thanh toán
   const [createdOrderData, setCreatedOrderData] = useState<{
     _id: string;
     orderCode: string;
@@ -52,7 +52,7 @@ export const CheckoutPage: React.FC = () => {
     bankInfo?: IBankInfo;
   } | null>(null);
 
-  // 1. If order was created, render the Payment Screen directly
+  // 1. Nếu đơn hàng đã được tạo, hiển thị trực tiếp màn hình thanh toán
   if (createdOrderData) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
@@ -98,7 +98,7 @@ export const CheckoutPage: React.FC = () => {
     selectedGame && selectedService && pricePreview && startRankTier && targetRankTier
   );
 
-  // 2. If no booking was selected and no order created, prompt user to pick a game
+  // 2. Nếu chưa chọn dịch vụ và chưa có đơn hàng, nhắc người dùng chọn game
   if (!selectedGame || !selectedService || !pricePreview || !hasValidConfig || !startRankTier || !targetRankTier) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
@@ -120,7 +120,7 @@ export const CheckoutPage: React.FC = () => {
     );
   }
 
-  // 3. Handle submit form
+  // 3. Xử lý gửi biểu mẫu đặt đơn
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -169,7 +169,7 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      {/* Breadcrumb / Back button */}
+      {/* Thanh điều hướng / Nút quay lại */}
       <button
         onClick={() => navigate(-1)}
         className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-orange-600 transition-colors mb-6"
@@ -179,7 +179,7 @@ export const CheckoutPage: React.FC = () => {
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Account & Contact Info Form */}
+        {/* Cột trái: Biểu mẫu thông tin tài khoản game */}
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
           <div>
             <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
@@ -199,7 +199,7 @@ export const CheckoutPage: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Account & Password Row */}
+            {/* Hàng nhập tài khoản & mật khẩu */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
@@ -232,7 +232,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* In-game Name & Server Row */}
+            {/* Hàng nhập tên nhân vật & máy chủ */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -275,7 +275,7 @@ export const CheckoutPage: React.FC = () => {
               />
             </div>
 
-            {/* Payment Method Selector */}
+            {/* Chọn phương thức thanh toán */}
             <div className="pt-4 border-t border-slate-200">
               <label className="block text-xs font-bold text-slate-700 mb-3">
                 Phương Thức Thanh Toán:
@@ -315,7 +315,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Submit Button */}
+            {/* Nút xác nhận đặt đơn */}
             <div className="pt-2">
               <button
                 type="submit"
@@ -335,7 +335,7 @@ export const CheckoutPage: React.FC = () => {
           </form>
         </div>
 
-        {/* Right: Order Summary */}
+        {/* Cột phải: Tóm tắt đơn hàng */}
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 space-y-4 shadow-sm">
           <h3 className="text-sm font-bold text-slate-900 pb-3 border-b border-slate-200">
             Tóm tắt đơn cày rank

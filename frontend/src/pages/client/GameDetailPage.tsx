@@ -40,14 +40,14 @@ export const GameDetailPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const hasLoadedGame = useRef(false);
 
-  // In-game credentials state directly on this page
+  // Trạng thái thông tin tài khoản game nhập trực tiếp trên trang này
   const [accountType, setAccountType] = useState('Garena');
   const [inGameAccount, setInGameAccount] = useState('');
   const [inGamePassword, setInGamePassword] = useState('');
   const [orderNote, setOrderNote] = useState('');
   const [submittingOrder, setSubmittingOrder] = useState(false);
 
-  // VietQR Modal state if order is created directly
+  // Trạng thái hộp thoại VietQR khi tạo đơn hàng trực tiếp
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [createdOrderData, setCreatedOrderData] = useState<{
     _id: string;
@@ -76,7 +76,7 @@ export const GameDetailPage: React.FC = () => {
     resetBooking,
   } = useBookingStore();
 
-  // Load all games list for the top navigation bar
+  // Tải danh sách tất cả game cho thanh chọn game phía trên
   useEffect(() => {
     const fetchGames = async () => {
       try {
@@ -96,13 +96,13 @@ export const GameDetailPage: React.FC = () => {
           setAllGames(sorted);
         }
       } catch {
-        // Silent error
+        // Bỏ qua lỗi tải dữ liệu không quan trọng
       }
     };
     fetchGames();
   }, []);
 
-  // Smooth View Transition handlers
+  // Xử lý hiệu ứng chuyển trang mượt (View Transition)
   const handleSelectGame = (targetSlug: string) => {
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
     if (!targetSlug) {
@@ -138,13 +138,13 @@ export const GameDetailPage: React.FC = () => {
     }
   };
 
-  // Load Game & Services
+  // Tải thông tin Game và danh sách Dịch vụ
   useEffect(() => {
     const controller = new AbortController();
     const fetchGameDetail = async () => {
       if (!slug) return;
       try {
-        // Only trigger full page loading if initial mount
+        // Chỉ bật màn hình tải toàn trang khi lần đầu vào trang
         if (!hasLoadedGame.current) setLoading(true);
         setError(null);
 
@@ -208,7 +208,7 @@ export const GameDetailPage: React.FC = () => {
     slug,
   ]);
 
-  // Load Reviews when selected service changes
+  // Tải danh sách đánh giá khi người dùng đổi dịch vụ đang chọn
   useEffect(() => {
     const fetchReviews = async () => {
       if (!selectedService) return;
@@ -220,7 +220,7 @@ export const GameDetailPage: React.FC = () => {
           setReviews(res.data.reviews || []);
         }
       } catch {
-        // Silent error
+        // Bỏ qua lỗi tải dữ liệu không quan trọng
       }
     };
 
@@ -328,7 +328,7 @@ export const GameDetailPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* 0. GAME SELECTOR (Matching CayThue24 & HomePage sticky bar) */}
+      {/* 0. THANH CHỌN GAME (Đồng bộ với thanh chọn game trên Trang chủ) */}
       <div className="bg-white border-b border-slate-200 sticky top-18 z-30 shadow-xs backdrop-blur-md bg-opacity-95 -mt-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 mb-6">
         <div className="max-w-7xl mx-auto flex items-center gap-2 sm:gap-3 overflow-x-auto py-3 no-scrollbar scroll-smooth">
           <button
@@ -372,7 +372,7 @@ export const GameDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 1. Breadcrumb */}
+      {/* 1. Thanh điều hướng (Breadcrumb) */}
       <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
         <Link to="/" className="hover:text-orange-600 transition-colors">
           Trang chủ
@@ -385,7 +385,7 @@ export const GameDetailPage: React.FC = () => {
         <span className="text-slate-900 font-bold">{selectedService?.name || 'Chi tiết dịch vụ'}</span>
       </div>
 
-      {/* 2. Services Selector Pills */}
+      {/* 2. Danh sách nút chọn gói dịch vụ */}
       {services.length > 1 && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           <span className="text-xs font-semibold text-slate-500 mr-2 shrink-0">
@@ -410,7 +410,7 @@ export const GameDetailPage: React.FC = () => {
         </div>
       )}
 
-      {/* 3. Main Product Details */}
+      {/* 3. Chi tiết gói dịch vụ chính */}
       <div
         key={selectedService?._id || game._id}
         className="animate-smooth-fade grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-sm relative"
@@ -435,9 +435,9 @@ export const GameDetailPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Service Configuration */}
+        {/* Cột phải: Cấu hình dịch vụ */}
         <div className="lg:col-span-7 space-y-5">
-          {/* Service Title */}
+          {/* Tên gói dịch vụ */}
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               {selectedService?.name || 'Cày rank thách đấu'}
@@ -445,7 +445,7 @@ export const GameDetailPage: React.FC = () => {
             <p className="text-xs text-slate-500 mt-1">Dịch vụ cho {game.name}</p>
           </div>
 
-          {/* Reviews and support */}
+          {/* Đánh giá và hỗ trợ */}
           <div className="space-y-2">
             <div className="flex items-center gap-3 text-xs text-slate-500">
               <div className="flex items-center text-amber-400">
@@ -465,7 +465,7 @@ export const GameDetailPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Dynamic Price Display */}
+          {/* Hiển thị giá động */}
           <div className="py-3 border-y border-slate-200 flex items-baseline gap-3">
             <span className="text-3xl sm:text-4xl font-bold font-mono text-orange-600">
               {isCalculating ? (
@@ -489,7 +489,7 @@ export const GameDetailPage: React.FC = () => {
           </div>
 
           <form onSubmit={handleHireNow} className="space-y-5">
-            {/* Rank Tier Selection */}
+            {/* Chọn bậc rank hiện tại và mục tiêu */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -549,7 +549,7 @@ export const GameDetailPage: React.FC = () => {
                   Tùy chọn mở rộng
                 </label>
 
-                {/* Checkboxes List */}
+                {/* Danh sách tùy chọn mở rộng */}
                 <div className="space-y-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   {customOptionsList.map((opt) => {
                     const state = customOptionsSelection[opt.key] || {
@@ -586,7 +586,7 @@ export const GameDetailPage: React.FC = () => {
                   })}
                 </div>
 
-                {/* Dynamic Inputs */}
+                {/* Ô nhập liệu động cho tùy chọn */}
                 <div className="space-y-2.5 pt-1">
                   {customOptionsList
                     .filter((opt) => opt.requiresInput && customOptionsSelection[opt.key]?.selected)
@@ -615,7 +615,7 @@ export const GameDetailPage: React.FC = () => {
               </div>
             )}
 
-            {/* 5. In-game credentials */}
+            {/* 5. Thông tin tài khoản game */}
             <div className="pt-3 border-t border-slate-200 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -681,7 +681,7 @@ export const GameDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* 6. Primary CTA Button */}
+            {/* 6. Nút đặt đơn chính */}
             <div className="pt-2">
               <button
                 type="submit"
@@ -702,7 +702,7 @@ export const GameDetailPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 7. Reviews Section */}
+      {/* 7. Khu vực đánh giá của khách hàng */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xs">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div>
@@ -744,7 +744,7 @@ export const GameDetailPage: React.FC = () => {
         )}
       </section>
 
-      {/* VietQR Modal */}
+      {/* Hộp thoại thanh toán VietQR */}
       {createdOrderData && (
         <VietQRModal
           isOpen={qrModalOpen}

@@ -20,12 +20,12 @@ export const ManageGames: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
 
-  // Modal State
+  // Trạng thái hộp thoại (Modal)
   const [modalOpen, setModalOpen] = useState(false);
   const [editingGame, setEditingGame] = useState<IGame | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Form Fields
+  // Các trường dữ liệu biểu mẫu
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [description, setDescription] = useState('');
@@ -94,12 +94,12 @@ export const ManageGames: React.FC = () => {
       }
 
       if (editingGame) {
-        // Update game
+        // Cập nhật game
         await axiosClient.put(`/admin/games/${editingGame._id}`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
       } else {
-        // Create new game
+        // Tạo game mới
         await axiosClient.post('/admin/games', formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         });
@@ -151,7 +151,7 @@ export const ManageGames: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-black text-white flex items-center gap-2">
@@ -172,7 +172,7 @@ export const ManageGames: React.FC = () => {
         </button>
       </div>
 
-      {/* Error Alert */}
+      {/* Thông báo lỗi */}
       {error && (
         <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -180,7 +180,7 @@ export const ManageGames: React.FC = () => {
         </div>
       )}
 
-      {/* Games Table */}
+      {/* Bảng danh sách game */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-slate-400">Đang tải danh sách game…</div>
@@ -252,7 +252,7 @@ export const ManageGames: React.FC = () => {
         )}
       </div>
 
-      {/* Create / Edit Modal */}
+      {/* Hộp thoại thêm / sửa game */}
       {modalOpen && (
         <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="w-full max-w-lg bg-gaming-card border border-gaming-border rounded-2xl p-6 shadow-md space-y-4">
@@ -309,7 +309,7 @@ export const ManageGames: React.FC = () => {
                 />
               </div>
 
-              {/* Thumbnail upload or URL */}
+              {/* Tải ảnh đại diện lên hoặc nhập URL */}
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-slate-300">
                   Ảnh Đại Diện (Thumbnail) <span className="text-rose-400">*</span>

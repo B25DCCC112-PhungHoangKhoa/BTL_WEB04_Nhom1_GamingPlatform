@@ -15,13 +15,13 @@ export const ManageOrders: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Filter State
+  // Trạng thái bộ lọc
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [refreshToken, setRefreshToken] = useState(0);
 
-  // Status Update Modal State
+  // Trạng thái hộp thoại cập nhật trạng thái đơn hàng
   const [statusModalOpen, setStatusModalOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<IOrder | null>(null);
   const [newStatus, setNewStatus] = useState<OrderStatus>('in_progress');
@@ -30,7 +30,7 @@ export const ManageOrders: React.FC = () => {
   const [proofImageUrl, setProofImageUrl] = useState('');
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
-  // Refund Confirmation Modal State
+  // Trạng thái hộp thoại xác nhận hoàn tiền
   const [refundModalOpen, setRefundModalOpen] = useState(false);
   const [refundProofFile, setRefundProofFile] = useState<File | null>(null);
   const [refundProofUrl, setRefundProofUrl] = useState('');
@@ -71,7 +71,7 @@ export const ManageOrders: React.FC = () => {
     setRefreshToken((token) => token + 1);
   };
 
-  // Open Status Update Modal
+  // Mở hộp thoại cập nhật trạng thái đơn hàng
   const openStatusModal = (order: IOrder) => {
     setSelectedOrder(order);
     setNewStatus(order.orderStatus);
@@ -81,7 +81,7 @@ export const ManageOrders: React.FC = () => {
     setStatusModalOpen(true);
   };
 
-  // Open Confirm Refund Modal
+  // Mở hộp thoại xác nhận hoàn tiền
   const openRefundModal = (order: IOrder) => {
     setSelectedOrder(order);
     setRefundProofFile(null);
@@ -89,7 +89,7 @@ export const ManageOrders: React.FC = () => {
     setRefundModalOpen(true);
   };
 
-  // Handle Order Status Update
+  // Xử lý cập nhật trạng thái đơn hàng
   const handleUpdateStatusSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedOrder) return;
@@ -127,7 +127,7 @@ export const ManageOrders: React.FC = () => {
     }
   };
 
-  // Handle Confirm Refund Submit
+  // Xử lý gửi xác nhận hoàn tiền
   const handleConfirmRefundSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedOrder) return;
@@ -160,7 +160,7 @@ export const ManageOrders: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header & Filter */}
+      {/* Tiêu đề & Bộ lọc */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-black text-white flex items-center gap-2">
@@ -172,7 +172,7 @@ export const ManageOrders: React.FC = () => {
           </p>
         </div>
 
-        {/* Filter Tabs */}
+        {/* Các tab lọc trạng thái */}
         <div className="flex items-center gap-2">
           <select
             value={statusFilter}
@@ -206,7 +206,7 @@ export const ManageOrders: React.FC = () => {
         </div>
       )}
 
-      {/* Orders Table */}
+      {/* Bảng danh sách đơn hàng */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-slate-400">Đang tải danh sách đơn hàng…</div>
@@ -326,7 +326,7 @@ export const ManageOrders: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                        {/* Button Update Status */}
+                        {/* Nút cập nhật trạng thái */}
                         <button
                           onClick={() => openStatusModal(o)}
                           className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 text-xs font-semibold transition-colors"
@@ -334,7 +334,7 @@ export const ManageOrders: React.FC = () => {
                           Cập nhật
                         </button>
 
-                        {/* Button Refund if canceled and has bank info */}
+                        {/* Nút xác nhận hoàn tiền khi đơn bị hủy và đã có thông tin ngân hàng */}
                         {o.orderStatus === 'canceled' && (
                           <button
                             onClick={() => openRefundModal(o)}
@@ -366,7 +366,7 @@ export const ManageOrders: React.FC = () => {
           </div>
         )}
 
-        {/* Pagination Bar */}
+        {/* Thanh phân trang */}
         {totalPages > 1 && (
           <div className="p-4 border-t border-gaming-border flex items-center justify-between text-xs text-slate-400">
             <span>
@@ -398,7 +398,7 @@ export const ManageOrders: React.FC = () => {
         )}
       </div>
 
-      {/* Modal 1: Update Status */}
+      {/* Hộp thoại 1: Cập nhật trạng thái đơn hàng */}
       {statusModalOpen && selectedOrder && (
         <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-md bg-gaming-card border border-gaming-border rounded-2xl p-6 shadow-2xl space-y-4">
@@ -433,7 +433,7 @@ export const ManageOrders: React.FC = () => {
                 </select>
               </div>
 
-              {/* If completed: Allow uploading proof image */}
+              {/* Khi hoàn thành: Cho phép tải lên ảnh bằng chứng bàn giao */}
               {newStatus === 'completed' && (
                 <div className="space-y-2 p-3.5 rounded-xl bg-gaming-dark border border-gaming-border">
                   <label className="block font-bold text-cyan-400">
@@ -472,7 +472,7 @@ export const ManageOrders: React.FC = () => {
                 </div>
               )}
 
-              {/* If canceled: Allow entering cancel reason */}
+              {/* Khi hủy đơn: Cho phép nhập lý do hủy */}
               {newStatus === 'canceled' && (
                 <div className="space-y-1.5 p-3.5 rounded-xl bg-gaming-dark border border-rose-500/20">
                   <label className="block font-bold text-rose-400">
@@ -511,7 +511,7 @@ export const ManageOrders: React.FC = () => {
         </div>
       )}
 
-      {/* Modal 2: Confirm Refund */}
+      {/* Hộp thoại 2: Xác nhận hoàn tiền */}
       {refundModalOpen && selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="w-full max-w-md bg-gaming-card border border-gaming-border rounded-2xl p-6 shadow-2xl space-y-4">

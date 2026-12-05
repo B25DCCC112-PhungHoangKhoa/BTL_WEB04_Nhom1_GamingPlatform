@@ -30,10 +30,10 @@ export const MainLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      {/* Top Header */}
+      {/* Thanh đầu trang (Header) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          {/* Logo */}
+          {/* Biểu trưng (Logo) */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 p-0.5 shadow-sm">
               <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
@@ -53,7 +53,7 @@ export const MainLayout: React.FC = () => {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Điều hướng trên máy tính */}
           <nav className="hidden md:flex items-center gap-7">
             <Link
               to="/"
@@ -103,7 +103,7 @@ export const MainLayout: React.FC = () => {
             )}
           </nav>
 
-          {/* Right Action buttons */}
+          {/* Các nút thao tác bên phải */}
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
             {isAuthenticated ? (
@@ -143,7 +143,7 @@ export const MainLayout: React.FC = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
+          {/* Nút mở menu trên di động */}
           <div className="flex md:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -154,7 +154,7 @@ export const MainLayout: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+        {/* Menu thả xuống trên di động */}
         {mobileMenuOpen && (
           <div className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-5 space-y-2 shadow-lg">
             <Link
@@ -220,12 +220,12 @@ export const MainLayout: React.FC = () => {
         )}
       </header>
 
-      {/* Main Page Content */}
+      {/* Nội dung chính của trang */}
       <main className="flex-1">
         <Outlet />
       </main>
 
-      {/* Footer */}
+      {/* Chân trang (Footer) */}
       <footer className="border-t border-slate-200 bg-white mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

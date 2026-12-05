@@ -3,7 +3,7 @@ import { RankTierController } from '../controllers/rankTierController.js';
 
 const router = Router();
 
-// Public route to get rank tiers of a game
+// Route công khai lấy danh sách bậc rank của một tựa game
 router.get('/', RankTierController.getRankTiers);
 
 export default router;

@@ -39,7 +39,7 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-sm relative overflow-hidden">
-        {/* Logo and Heading */}
+        {/* Logo và tiêu đề */}
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center mx-auto mb-3 text-orange-600 shadow-xs">
             <Gamepad2 className="w-6 h-6" />

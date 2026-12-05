@@ -86,7 +86,7 @@ export class AuthController {
         role: 'client'
       });
 
-      // Generate Access & Refresh tokens
+      // Tạo Access Token và Refresh Token
       const { accessToken, refreshToken } = AuthController.generateTokens(newUser);
       newUser.refreshToken = refreshToken;
       await newUser.save();
@@ -143,7 +143,7 @@ export class AuthController {
         return;
       }
 
-      // Generate Access & Refresh tokens
+      // Tạo Access Token và Refresh Token
       const { accessToken, refreshToken } = AuthController.generateTokens(user);
       user.refreshToken = refreshToken;
       await user.save();
@@ -230,7 +230,7 @@ export class AuthController {
         return;
       }
 
-      // Generate new token pair (Token Rotation)
+      // Tạo cặp token mới (xoay vòng token - Token Rotation)
       const newTokens = AuthController.generateTokens(user);
       user.refreshToken = newTokens.refreshToken;
       await user.save();
@@ -239,7 +239,7 @@ export class AuthController {
         success: true,
         accessToken: newTokens.accessToken,
         refreshToken: newTokens.refreshToken,
-        token: newTokens.accessToken // Backward compatibility
+        token: newTokens.accessToken // Giữ tương thích ngược
       });
     } catch (error) {
       next(error);

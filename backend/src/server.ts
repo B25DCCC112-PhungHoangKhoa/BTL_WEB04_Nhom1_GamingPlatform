@@ -16,15 +16,15 @@ dotenv.config();
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
-// Connect to Database
+// Kết nối cơ sở dữ liệu
 Database.connect();
 
-// Global Middlewares
+// Middleware toàn cục
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Health Check
+// Kiểm tra trạng thái máy chủ (Health Check)
 app.get('/health', (_req, res) => {
   res.status(200).json({
     status: 'ok',
@@ -32,15 +32,15 @@ app.get('/health', (_req, res) => {
   });
 });
 
-// Admin Routes (all grouped under /api/admin/* and protected by AuthMiddleware)
+// Route quản trị (nhóm dưới /api/admin/* và bảo vệ bởi AuthMiddleware)
 app.use('/api/admin', adminRoutes);
 
-// Payment & Webhook Routes
+// Route thanh toán & Webhook
 app.use('/api/payment', paymentRoutes);
 app.use('/api/hooks', paymentRoutes);
 app.use('/hooks', paymentRoutes);
 
-// Public & Client API Routes
+// Route API công khai & khách hàng
 
 app.use('/api/auth', authRoutes);
 app.use('/api/games', gameRoutes);
@@ -49,11 +49,11 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/reviews', reviewRoutes);
 
-// 404 and Global Error Handling
+// Xử lý 404 và lỗi toàn cục
 app.use(ErrorMiddleware.notFoundHandler);
 app.use(ErrorMiddleware.errorHandler);
 
-// Start Server
+// Khởi động máy chủ
 app.listen(PORT, () => {
   console.log(`[Server] Server is running on port ${PORT}`);
 });

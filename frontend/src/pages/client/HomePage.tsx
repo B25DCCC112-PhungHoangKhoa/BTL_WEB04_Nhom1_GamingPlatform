@@ -17,7 +17,7 @@ import {
 import axiosClient from '../../api/axiosClient';
 import type { IGame, IService, IReview } from '../../types';
 
-// Hero banner slideshow with clear, authentic service information
+// Slide banner đầu trang giới thiệu thông tin dịch vụ rõ ràng, trực quan
 const HERO_SLIDES = [
   {
     id: 1,
@@ -54,7 +54,7 @@ const HERO_SLIDES = [
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [games, setGames] = useState<IGame[]>([]);
-  // selectedGameId = '' means ALL GAMES are selected (no game clicked)
+  // selectedGameId = '' nghĩa là đang chọn TẤT CẢ GAME (chưa lọc theo game cụ thể)
   const [selectedGameId, setSelectedGameId] = useState<string>('');
   const [allServices, setAllServices] = useState<IService[]>([]);
   const [reviews, setReviews] = useState<IReview[]>([]);
@@ -62,7 +62,7 @@ export const HomePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [orderSearchCode, setOrderSearchCode] = useState('');
 
-  // Smooth View Transition handler for game selection
+  // Xử lý hiệu ứng chuyển đổi mượt (View Transition) khi chọn game
   const handleSelectGame = (gameId: string) => {
     const nextId = selectedGameId === gameId ? '' : gameId;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
@@ -86,7 +86,7 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  // Auto-advance banner slides every 6 seconds
+  // Tự động chuyển slide banner sau mỗi 6 giây
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -94,7 +94,7 @@ export const HomePage: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // 1. Fetch active games, all services and reviews
+  // 1. Tải danh sách game đang hoạt động, toàn bộ dịch vụ và đánh giá
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
@@ -130,7 +130,7 @@ export const HomePage: React.FC = () => {
           setReviews(reviewsRes.data.reviews || []);
         }
       } catch {
-        // Handle error silently
+        // Bỏ qua lỗi tải dữ liệu không quan trọng
       } finally {
         setLoading(false);
       }
@@ -155,7 +155,7 @@ export const HomePage: React.FC = () => {
 
   const activeGame = games.find((g) => g._id === selectedGameId);
 
-  // Helper to extract Game data from a service
+  // Hàm hỗ trợ trích xuất thông tin Game từ đối tượng dịch vụ
   const getGameForService = (service: IService): IGame | undefined => {
     if (typeof service.gameId === 'object' && service.gameId !== null) {
       return service.gameId as IGame;
@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
     }
 };
 
-  // Real review stats calculated from authentic database reviews
+  // Thống kê đánh giá thực tế tính từ dữ liệu đánh giá trong cơ sở dữ liệu
   const averageRating =
     reviews.length > 0
       ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
@@ -187,7 +187,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-12 pb-20">
       {/* ======================================================== */}
-      {/* 1. HERO BANNER (De-slopped: Clean solid typography)      */}
+      {/* 1. BANNER ĐẦU TRANG (Chữ rõ ràng, nền sắc nét)           */}
       {/* ======================================================== */}
       <section className="hero-banner relative overflow-hidden bg-slate-900 border-b border-slate-200">
         <div className="relative min-h-[460px] sm:min-h-[520px] md:min-h-[560px] w-full flex items-center">
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
                 idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
-              {/* Background Wallpaper */}
+              {/* Ảnh nền banner */}
               <img
                 src={slide.image}
                 alt={slide.title}
@@ -207,16 +207,16 @@ export const HomePage: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-transparent" />
 
-              {/* Slide Content */}
+              {/* Nội dung slide */}
               <div className="absolute inset-0 flex items-center">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                   <div className="max-w-3xl space-y-5">
-                    {/* Badge: Sentence case, no tracked caps */}
+                    {/* Nhãn tiêu đề phụ */}
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-semibold">
                       <span>{slide.badge}</span>
                     </div>
 
-                    {/* Headline: Solid ink, no multi-color gradient */}
+                    {/* Tiêu đề chính */}
                     <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
                       {slide.title} <br />
                       <span className="text-orange-400">{slide.titleHighlight}</span>
@@ -255,7 +255,7 @@ export const HomePage: React.FC = () => {
             </div>
           ))}
 
-          {/* Slider Controls */}
+          {/* Nút điều khiển chuyển slide */}
           <button
             onClick={() =>
               setCurrentSlide((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1))
@@ -274,7 +274,7 @@ export const HomePage: React.FC = () => {
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Slider Dots */}
+          {/* Chấm chỉ báo vị trí slide */}
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
             {HERO_SLIDES.map((_, i) => (
               <button
@@ -290,7 +290,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ======================================================== */}
-      {/* 2. GAME SELECTOR (De-slopped: Clean, still imagery)      */}
+      {/* 2. THANH CHỌN GAME (Gọn gàng, ảnh tĩnh)                  */}
       {/* ======================================================== */}
       <section className="bg-white border-b border-slate-200 sticky top-18 z-30 shadow-xs backdrop-blur-md bg-opacity-95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -334,14 +334,14 @@ export const HomePage: React.FC = () => {
                         : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 hover:border-slate-300'
                     }`}
                   >
-                    {/* Hot Badge: Clean sentence case, no tracked caps */}
+                    {/* Nhãn nổi bật (Hot) */}
                     {isHot && (
                       <span className="absolute -top-1.5 -right-1 px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center gap-0.5">
                         <Flame className="w-2.5 h-2.5 fill-white" /> Hot
                       </span>
                     )}
 
-                    {/* Game Icon: Still image, no bouncing */}
+                    {/* Biểu tượng game (ảnh tĩnh) */}
                     <div className="w-6 h-6 rounded-md overflow-hidden flex items-center justify-center shrink-0">
                       {g.thumbnail ? (
                         <img
@@ -513,11 +513,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ======================================================== */}
-      {/* 4. TRACK ORDER & COMMITMENTS (De-slopped)                 */}
+      {/* 4. TRA CỨU ĐƠN HÀNG & CAM KẾT DỊCH VỤ                    */}
       {/* ======================================================== */}
       <section id="why-choose-us" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* LEFT: Track Your Order Box */}
+          {/* BÊN TRÁI: Khung tra cứu đơn hàng */}
           <div className="order-tracker-panel lg:col-span-5 bg-slate-900 text-white rounded-2xl p-7 sm:p-9 shadow-lg flex flex-col justify-between space-y-6">
             <div className="space-y-2.5">
               <h3 className="text-2xl font-bold text-white leading-tight">
@@ -547,7 +547,7 @@ export const HomePage: React.FC = () => {
               </div>
             </form>
 
-            {/* Authentic Reviews Metric */}
+            {/* Chỉ số đánh giá thực tế */}
             <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-1.5 text-amber-400 mb-0.5">
@@ -569,7 +569,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT: Why Choose Us (Authentic Commitments) */}
+          {/* BÊN PHẢI: Lý do chọn dịch vụ (Cam kết chất lượng) */}
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col justify-between space-y-6">
             <div>
               <h2 className="text-2xl font-bold text-slate-900 leading-tight">
@@ -642,7 +642,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ======================================================== */}
-      {/* 5. REVIEWS SECTION (Authentic, no fake testimonials)     */}
+      {/* 5. KHU VỰC ĐÁNH GIÁ CỦA KHÁCH HÀNG                       */}
       {/* ======================================================== */}
       {reviews.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">

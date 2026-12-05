@@ -23,26 +23,26 @@ export class ErrorMiddleware {
     let statusCode = err.statusCode || 500;
     let message = err.message || 'Lỗi phát sinh từ máy chủ nội bộ';
 
-    // Mongoose duplicate key error (code 11000)
+    // Lỗi trùng khóa duy nhất của Mongoose (mã 11000)
     if (err.code === 11000) {
       statusCode = 400;
       message = 'Dữ liệu đã tồn tại trong hệ thống (trùng lặp giá trị duy nhất)';
     }
 
-    // Mongoose CastError (invalid ObjectId)
+    // Lỗi Mongoose CastError (định dạng ObjectId không hợp lệ)
     if (err.name === 'CastError') {
       statusCode = 400;
       message = 'Định dạng ID không hợp lệ';
     }
 
-    // Mongoose ValidationError
+    // Lỗi xác thực dữ liệu của Mongoose (ValidationError)
     if (err.name === 'ValidationError' && err.errors) {
       statusCode = 400;
       const details = Object.values(err.errors).map((e) => e.message);
       message = details.join(', ');
     }
 
-    // Multer limit error
+    // Lỗi giới hạn tải tệp của Multer
     if (err.name === 'MulterError') {
       statusCode = 400;
       message = `Lỗi tải lên tệp: ${err.message}`;

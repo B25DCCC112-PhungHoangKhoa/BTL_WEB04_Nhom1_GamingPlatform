@@ -1,5 +1,5 @@
 // ==========================================
-// ENUMS & UNION TYPES
+// KIỂU LIỆT KÊ (ENUMS) & UNION TYPES
 // ==========================================
 export type UserRole = 'client' | 'admin';
 export type PaymentMethod = 'VIETQR' | 'MOCK_CARD';
@@ -8,7 +8,7 @@ export type OrderStatus = 'pending' | 'in_progress' | 'completed' | 'canceled';
 export type RefundStatus = 'none' | 'pending' | 'refunded';
 
 // ==========================================
-// 6 CORE ENTITY INTERFACES
+// 6 INTERFACE THỰC THỂ CỐT LÕI
 // ==========================================
 
 export interface IUser {
@@ -134,7 +134,7 @@ export interface IReview {
 }
 
 // ==========================================
-// API PAYLOAD & RESPONSE INTERFACES
+// CÁC INTERFACE PAYLOAD & RESPONSE CHO API
 // ==========================================
 
 export interface ApiResponse<T = unknown> {

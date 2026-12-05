@@ -2,15 +2,15 @@ import React, { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/useAuthStore';
 
-// Layouts
+// Giao diện khung (Layouts)
 import MainLayout from './components/layout/MainLayout';
 import AdminLayout from './components/layout/AdminLayout';
 
-// Guards
+// Bảo vệ route (Guards)
 import ProtectedRoute from './components/guards/ProtectedRoute';
 import AdminRoute from './components/guards/AdminRoute';
 
-// Client Pages
+// Trang khách hàng (Client Pages)
 import HomePage from './pages/client/HomePage';
 import GameDetailPage from './pages/client/GameDetailPage';
 import CheckoutPage from './pages/client/CheckoutPage';
@@ -19,7 +19,7 @@ import OrderDetailPage from './pages/client/OrderDetailPage';
 import LoginPage from './pages/client/LoginPage';
 import RegisterPage from './pages/client/RegisterPage';
 
-// Admin Pages
+// Trang quản trị (Admin Pages)
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ManageGames from './pages/admin/ManageGames';
 import ManageRankTiers from './pages/admin/ManageRankTiers';
@@ -42,13 +42,13 @@ export const App: React.FC = () => {
       {/* CLIENT ROUTES (Bọc bới MainLayout)       */}
 
       <Route element={<MainLayout />}>
-        {/* Public Routes */}
+        {/* Các route công khai */}
         <Route path="/" element={<HomePage />} />
         <Route path="/games/:slug" element={<GameDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        {/* Protected Client Routes */}
+        {/* Các route khách hàng yêu cầu đăng nhập */}
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders" element={<MyOrdersPage />} />
@@ -69,7 +69,7 @@ export const App: React.FC = () => {
         </Route>
       </Route>
 
-      {/* Fallback 404 -> Redirect to Home */}
+      {/* Route mặc định 404 -> Chuyển về Trang chủ */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

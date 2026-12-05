@@ -108,7 +108,7 @@ export class OrderController {
         return;
       }
 
-      // Recalculate price strictly on backend
+      // Tính lại giá chặt chẽ ở backend
       const priceResult = await PriceCalculator.calculate({
         serviceId,
         startRankTierId,
@@ -116,7 +116,7 @@ export class OrderController {
         customOptions
       });
 
-      // Generate unique orderCode
+      // Tạo mã đơn hàng (orderCode) duy nhất
       let orderCode = VietQRService.generateOrderCode();
       let isUnique = false;
       let attempts = 0;
@@ -130,7 +130,7 @@ export class OrderController {
         }
       }
 
-      // Generate random transferCode (e.g. d6yc33) and transferMessage (e.g. NAP d6yc33)
+      // Tạo mã chuyển khoản ngẫu nhiên (VD: d6yc33) và nội dung chuyển khoản (VD: NAP d6yc33)
       const transferCode = VietQRService.generateTransferCode();
       const transferMessage = `NAP ${transferCode}`;
       const bankConfig = VietQRService.getBankConfig();
@@ -287,7 +287,7 @@ export class OrderController {
 
       const orderUserId = OrderController.extractIdString(order.userId);
 
-      // Authorization: client can only view their own order
+      // Phân quyền: khách hàng chỉ được xem đơn hàng của chính mình
       if (req.user.role !== 'admin' && orderUserId !== req.user.id) {
         res.status(403).json({
           success: false,

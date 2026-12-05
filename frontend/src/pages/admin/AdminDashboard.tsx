@@ -42,7 +42,7 @@ export const AdminDashboard: React.FC = () => {
         if (gamesRes.data.success) setGames(gamesRes.data.games);
         if (servicesRes.data.success) setServices(servicesRes.data.services);
       } catch {
-        // Keep the dashboard's existing data when a refresh fails.
+        // Giữ nguyên dữ liệu hiện tại của bảng điều khiển nếu tải lại bị lỗi
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -51,7 +51,7 @@ export const AdminDashboard: React.FC = () => {
     return () => controller.abort();
   }, [refreshToken]);
 
-  // Compute metrics
+  // Tính toán các chỉ số thống kê
   const totalRevenue = orders
     .filter((o) => o.paymentStatus === 'paid' || o.orderStatus === 'completed')
     .reduce((sum, o) => sum + o.totalPrice, 0);
@@ -62,7 +62,7 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-white">Tổng Quan Quản Trị Hệ Thống</h1>
@@ -83,9 +83,9 @@ export const AdminDashboard: React.FC = () => {
         </button>
       </div>
 
-      {/* Metrics Row */}
+      {/* Hàng thẻ chỉ số thống kê */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Total Revenue */}
+        {/* Tổng doanh thu */}
         <div className="bg-gaming-card border border-gaming-border rounded-2xl p-5 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
           <div className="flex items-center justify-between text-slate-400 mb-2">
@@ -100,7 +100,7 @@ export const AdminDashboard: React.FC = () => {
           <span className="text-[11px] text-slate-500 mt-1 block">Đã thanh toán / Hoàn thành</span>
         </div>
 
-        {/* Pending Orders */}
+        {/* Đơn đang chờ xử lý */}
         <div className="bg-gaming-card border border-gaming-border rounded-2xl p-5 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400" />
           <div className="flex items-center justify-between text-slate-400 mb-2">
@@ -113,7 +113,7 @@ export const AdminDashboard: React.FC = () => {
           <span className="text-[11px] text-slate-500 mt-1 block">Cần tiếp nhận & giao booster</span>
         </div>
 
-        {/* In Progress */}
+        {/* Đơn đang cày */}
         <div className="bg-gaming-card border border-gaming-border rounded-2xl p-5 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400" />
           <div className="flex items-center justify-between text-slate-400 mb-2">
@@ -126,7 +126,7 @@ export const AdminDashboard: React.FC = () => {
           <span className="text-[11px] text-slate-500 mt-1 block">Booster đang cày tài khoản</span>
         </div>
 
-        {/* Completed */}
+        {/* Đơn đã hoàn thành */}
         <div className="bg-gaming-card border border-gaming-border rounded-2xl p-5 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-emerald-400" />
           <div className="flex items-center justify-between text-slate-400 mb-2">
@@ -142,7 +142,7 @@ export const AdminDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Access Panels */}
+      {/* Các thẻ truy cập nhanh */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link
           to="/admin/games"
@@ -193,7 +193,7 @@ export const AdminDashboard: React.FC = () => {
         </Link>
       </div>
 
-      {/* Latest Orders Table */}
+      {/* Bảng đơn hàng mới nhất */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl overflow-hidden">
         <div className="p-5 border-b border-gaming-border flex items-center justify-between">
           <div>

@@ -4,13 +4,13 @@ import { AuthMiddleware } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 
-// Public price preview calculation
+// API công khai tính trước giá đơn hàng
 router.post('/calculate', OrderController.calculateOrderPrice);
 
-// Public order payment status check (for QR polling)
+// API công khai kiểm tra trạng thái thanh toán đơn hàng (dùng cho polling QR)
 router.get('/:id/payment-status', OrderController.getPaymentStatus);
 
-// Client order endpoints (Protected)
+// Các endpoint đơn hàng cho khách hàng (Yêu cầu đăng nhập)
 router.post('/', AuthMiddleware.verifyToken, OrderController.createOrder);
 router.get('/my-orders', AuthMiddleware.verifyToken, OrderController.getMyOrders);
 router.get('/:id', AuthMiddleware.verifyToken, OrderController.getOrderById);

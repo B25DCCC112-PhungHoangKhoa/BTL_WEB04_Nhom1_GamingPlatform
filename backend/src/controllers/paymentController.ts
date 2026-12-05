@@ -75,7 +75,7 @@ export async function handleSepayPaymentWebhook(req: Request, res: Response): Pr
       return;
     }
 
-    // Check payment amount (allow transferAmount >= totalPrice)
+    // Kiểm tra số tiền thanh toán (chấp nhận transferAmount >= totalPrice)
     if (transferAmount >= 0 && transferAmount < matchedOrder.totalPrice) {
       console.warn(
         `[SePay Webhook] Underpaid: cần ${matchedOrder.totalPrice}, nhận ${transferAmount} cho order ${matchedOrder.orderCode}`

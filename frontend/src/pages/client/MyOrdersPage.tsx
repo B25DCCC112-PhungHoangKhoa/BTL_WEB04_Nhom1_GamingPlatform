@@ -107,7 +107,7 @@ export const MyOrdersPage: React.FC = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header */}
+      {/* Tiêu đề trang */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2.5">
@@ -128,7 +128,7 @@ export const MyOrdersPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Filter Tabs */}
+      {/* Các tab lọc trạng thái */}
       <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-200 no-scrollbar">
         {[
           { key: 'all', label: 'Tất Cả' },
@@ -151,7 +151,7 @@ export const MyOrdersPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Content */}
+      {/* Nội dung danh sách đơn hàng */}
       {loading ? (
         <div className="py-16 text-center">
           <div className="inline-block w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin motion-reduce:animate-none mb-3" />
@@ -197,7 +197,7 @@ export const MyOrdersPage: React.FC = () => {
                 key={order._id}
                 className="bg-white border border-slate-200 hover:border-orange-300 rounded-3xl p-5 transition-colors shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
-                {/* Left Info */}
+                {/* Thông tin bên trái */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <span className="font-mono font-black text-sm text-orange-600">
@@ -223,7 +223,7 @@ export const MyOrdersPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Right Action */}
+                {/* Thao tác bên phải */}
                 <div className="flex items-center gap-3 self-end md:self-center">
                   <Link
                     to={`/orders/${order._id}`}

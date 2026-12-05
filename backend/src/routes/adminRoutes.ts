@@ -10,12 +10,12 @@ import { ServiceController } from '../controllers/serviceController.js';
 const router = Router();
 // Kiểm tra xác thực và quyền admin cho tất cả các route trong router này
 router.use(AuthMiddleware.verifyToken, AuthMiddleware.isAdmin);
-// ADMIN: GAMES MANAGEMENT (/api/admin/games)
+// QUẢN TRỊ: QUẢN LÝ GAME (/api/admin/games)
 router.post('/games', UploadMiddleware.single('thumbnail'), GameController.createGame);
 router.put('/games/:id', UploadMiddleware.single('thumbnail'), GameController.updateGame);
 router.delete('/games/:id', GameController.deleteGame);
 // ==========================================
-// ADMIN: ORDERS MANAGEMENT (/api/admin/orders)
+// QUẢN TRỊ: QUẢN LÝ ĐƠN HÀNG (/api/admin/orders)
 // ==========================================
 router.get('/orders', OrderController.getAllOrders);
 router.get('/orders/:id', OrderController.getOrderById);
@@ -23,19 +23,19 @@ router.patch('/orders/:id/status', UploadMiddleware.single('proofImage'), OrderC
 router.patch('/orders/:id/confirm-refund', UploadMiddleware.single('refundProof'), OrderController.confirmRefund);
 
 // ==========================================
-// ADMIN: REVIEWS MANAGEMENT (/api/admin/reviews)
+// QUẢN TRỊ: QUẢN LÝ ĐÁNH GIÁ (/api/admin/reviews)
 // ==========================================
 router.delete('/reviews/:id', ReviewController.deleteReview);
 
 // ==========================================
-// ADMIN: RANK TIERS MANAGEMENT (/api/admin/rank-tiers)
+// QUẢN TRỊ: QUẢN LÝ BẬC RANK (/api/admin/rank-tiers)
 // ==========================================
 router.post('/rank-tiers', RankTierController.createRankTier);
 router.put('/rank-tiers/:id', RankTierController.updateRankTier);
 router.delete('/rank-tiers/:id', RankTierController.deleteRankTier);
 
 // ==========================================
-// ADMIN: SERVICES MANAGEMENT (/api/admin/services)
+// QUẢN TRỊ: QUẢN LÝ DỊCH VỤ (/api/admin/services)
 // ==========================================
 router.post('/services', UploadMiddleware.single('thumbnail'), ServiceController.createService);
 router.put('/services/:id', UploadMiddleware.single('thumbnail'), ServiceController.updateService);

@@ -20,17 +20,17 @@ export const ManageRankTiers: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [refreshToken, setRefreshToken] = useState(0);
 
-  // Modal State
+  // Trạng thái hộp thoại (Modal)
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTier, setEditingTier] = useState<IRankTier | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // Form Fields
+  // Các trường dữ liệu biểu mẫu
   const [name, setName] = useState('');
   const [index, setIndex] = useState<number>(0);
   const [costToNext, setCostToNext] = useState<number>(50000);
 
-  // 1. Fetch Games list
+  // 1. Tải danh sách game
   useEffect(() => {
     const controller = new AbortController();
     const fetchGames = async () => {
@@ -60,7 +60,7 @@ export const ManageRankTiers: React.FC = () => {
     return () => controller.abort();
   }, []);
 
-  // 2. Fetch Rank Tiers when game selection changes
+  // 2. Tải danh sách bậc rank khi đổi game đang chọn
   useEffect(() => {
     if (!selectedGameId) return;
     const controller = new AbortController();
@@ -150,7 +150,7 @@ export const ManageRankTiers: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header & Game Selector */}
+      {/* Tiêu đề & Bộ chọn game */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-black text-white flex items-center gap-2">
@@ -172,7 +172,7 @@ export const ManageRankTiers: React.FC = () => {
         </button>
       </div>
 
-      {/* Game Selector Bar */}
+      {/* Thanh chọn game */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
         <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5 shrink-0">
           <Gamepad2 className="w-4 h-4 text-emerald-400" />
@@ -197,7 +197,7 @@ export const ManageRankTiers: React.FC = () => {
         </span>
       </div>
 
-      {/* Error Alert */}
+      {/* Thông báo lỗi */}
       {error && (
         <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -205,7 +205,7 @@ export const ManageRankTiers: React.FC = () => {
         </div>
       )}
 
-      {/* Rank Tiers Table */}
+      {/* Bảng danh sách bậc rank */}
       <div className="bg-gaming-card border border-gaming-border rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-xs text-slate-400">Đang tải danh sách bậc rank…</div>
@@ -258,7 +258,7 @@ export const ManageRankTiers: React.FC = () => {
         )}
       </div>
 
-      {/* Create / Edit Modal */}
+      {/* Hộp thoại thêm / sửa bậc rank */}
       {modalOpen && (
         <div className="fixed inset-0 z-45 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="w-full max-w-md bg-gaming-card border border-gaming-border rounded-2xl p-6 shadow-2xl space-y-4">
