@@ -8,7 +8,7 @@ interface ReviewsResponse {
   success: boolean;
   reviews: IReview[];
 }
-
+// Các hàm helper lấy tên khách hàng, tên dịch vụ (type narrowing tránh lỗi nếu chưa populate)
 const getCustomerName = (userId: IReview['userId']) =>
   typeof userId === 'object' && userId && 'name' in userId ? userId.name : 'Khách hàng';
 
@@ -24,7 +24,7 @@ const formatReviewDate = (date?: string) =>
         timeStyle: 'short',
       })
     : 'Không rõ thời gian';
-
+// Helper trích xuất message lỗi từ AxiosError một cách an toàn với TypeScript
 const getErrorMessage = (error: unknown, fallback: string) =>
   axios.isAxiosError<{ message?: string }>(error)
     ? error.response?.data?.message || fallback
@@ -34,6 +34,7 @@ const ManageReviews: React.FC = () => {
   const [reviews, setReviews] = useState<IReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshToken, setRefreshToken] = useState(0);
+  // Lưu ID của bình luận đang xóa để hiện spinner đúng nút đó và khóa thao tác bấm đúp
   const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,6 +43,7 @@ const ManageReviews: React.FC = () => {
 
     const loadReviews = async () => {
       try {
+           // Tải toàn bộ danh sách đánh giá từ Backend
         const response = await axiosClient.get<ReviewsResponse>('/reviews', {
           signal: controller.signal,
         });
@@ -71,7 +73,7 @@ const ManageReviews: React.FC = () => {
     setLoading(true);
     setRefreshToken((token) => token + 1);
   };
-
+// Xóa bình luận và cập nhật trực tiếp mảng state ở Client (không cần gọi lại API GET)
   const handleDeleteReview = async (review: IReview) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa bình luận này?')) return;
 
