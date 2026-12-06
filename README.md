@@ -1,5 +1,6 @@
 # 🎮 CAYGAME PRO — Nền Tảng Dịch Vụ Cày Thuê Rank Esports
-
+URL:https://www.caythuepro.games/
+>
 > **Bài tập lớn Lập trình Web (WEB04 — Nhóm 1)**  
 > Ứng dụng web full-stack cung cấp dịch vụ cày thuê rank cho các tựa game Esports (Liên Quân Mobile, LMHT, Valorant, CS2, Đấu Trường Chân Lý, Tốc Chiến), hỗ trợ tính giá động theo bậc rank, đăng nhập bằng **JWT (Access/Refresh Token Rotation)** & **Google OAuth2**, thanh toán tự động qua **VietQR + SePay Webhook**, và trang quản trị dành cho Admin/Booster.
 
