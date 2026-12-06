@@ -16,13 +16,14 @@ import type {
 } from '../types/index.js';
 
 export class OrderController {
+// Helper trích xuất ID dạng chuỗi:
   private static extractIdString(idOrObj: unknown): string {
     if (idOrObj && typeof idOrObj === 'object' && '_id' in idOrObj) {
       return String((idOrObj as { _id: unknown })._id);
     }
     return String(idOrObj);
   }
-
+// xem giá đơn hàng trước khi tạo đơn
   public static async calculateOrderPrice(
     req: Request<Record<string, never>, unknown, CalculatePriceRequestBody>,
     res: Response,
@@ -65,7 +66,7 @@ export class OrderController {
       });
     }
   }
-
+// Tạo Order
   public static async createOrder(
     req: Request<Record<string, never>, unknown, CreateOrderRequestBody>,
     res: Response,
@@ -183,7 +184,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Lấy danh sách đơn hàng của khách hàng
   public static async getMyOrders(
     req: Request,
     res: Response,
@@ -232,6 +233,7 @@ export class OrderController {
       next(error);
     }
   }
+  // Lấy ID đơn hàng từ orderCode
   public static async getOrderIdbyOrderCode(
     req: Request<{ orderCode: string }>,
     res: Response,
@@ -255,7 +257,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Lấy chi tiết đơn hàng theo ID
   public static async getOrderById(
     req: Request<{ id: string }>,
     res: Response,
@@ -320,7 +322,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Kiểm tra trạng thái thanh toán đơn hàng (dùng cho polling QR)
   public static async getPaymentStatus(
     req: Request<{ id: string }>,
     res: Response,
@@ -357,7 +359,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Cập nhật thông tin hoàn tiền (khách hàng)
   public static async updateRefundInfo(
     req: Request<{ id: string }, unknown, RefundInfoRequestBody>,
     res: Response,
@@ -426,7 +428,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Lấy danh sách tất cả đơn hàng (Admin)
   public static async getAllOrders(
     req: Request,
     res: Response,
@@ -490,7 +492,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Cập nhật trạng thái đơn hàng (Admin)
   public static async updateOrderStatus(
     req: Request<{ id: string }, unknown, UpdateOrderStatusRequestBody>,
     res: Response,
@@ -549,7 +551,7 @@ export class OrderController {
       next(error);
     }
   }
-
+// Xác nhận hoàn tiền cho khách hàng (Admin)
   public static async confirmRefund(
     req: Request<{ id: string }, unknown, ConfirmRefundRequestBody>,
     res: Response,
