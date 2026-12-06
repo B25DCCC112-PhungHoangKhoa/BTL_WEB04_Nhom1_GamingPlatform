@@ -10,9 +10,9 @@ URL:https://www.caythuepro.games/
 
 | Thành viên | Nhánh Git chính | Phụ trách chính |
 | :--- | :--- | :--- |
-| **Phùng Hoàng Khoa**(`B25DCCC112`) | `feat/auth-game-infra` | Hạ tầng dự án, xác thực JWT (Access/Refresh Token) & Google OAuth2, quản lý Game, Cloudinary/Multer, VietQR & SePay Webhook, Layout & Route Guards, `seed.ts` |
-| **Lê Hùng Hậu (`B25DCCC106`)** | `feat/order-review-stats` | Model & API Đơn hàng (Order) + Đánh giá (Review), thuật toán tính giá, Checkout, MyOrders, OrderDetail, Dashboard & Admin quản lý đơn hàng/đánh giá |
-| **Trần Văn Thái(`B25DCCC214`)** | `feat/rank-service-home` | Model & API Bậc Rank (`RankTier`) + Dịch vụ (`Service`), Trang chủ (`HomePage`), Chi tiết game (`GameDetailPage`), Admin quản lý RankTier & Service |
+| **Phùng Hoàng Khoa**(`B25DCCC112`) | `feat/auth-game-infra` | Hạ tầng dự án, xác thực `JWT` (`Access/Refresh Token`) & `Google OAuth2`, Model && API quản lý `Game`, `Cloudinary/Multer`, `VietQR` & `SePay` Webhook, Layout & Route Guards` |
+| **Lê Hùng Hậu (`B25DCCC106`)** | `feat/order-review-stats` | Model & API Đơn hàng (`Order`) + Đánh giá (`Review`), thuật toán tính giá, `Checkout`, `MyOrders`, `OrderDetail`, `Dashboard` & Admin quản lý `đơn hàng/đánh giá` |
+| **Trần Văn Thái(`B25DCCC214`)** | `feat/rank-service-home` | Model & API Bậc Rank (`RankTier`) + Dịch vụ (`Service`), Trang chủ (`HomePage`), Chi tiết game (`GameDetailPage`), Admin quản lý `RankTier & Service`, script `seed.ts` |
 
 ---
 
