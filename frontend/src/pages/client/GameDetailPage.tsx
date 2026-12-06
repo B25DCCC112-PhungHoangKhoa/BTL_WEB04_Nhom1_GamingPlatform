@@ -453,7 +453,7 @@ export const GameDetailPage: React.FC = () => {
                   <Star key={s} className="w-3.5 h-3.5 fill-current" />
                 ))}
               </div>
-              <span className="font-semibold text-slate-700">Đánh giá 5.0</span>
+              <span className="font-semibold text-slate-700">{reviews.length} đánh giá</span>
               <span>|</span>
               <button
                 type="button"
