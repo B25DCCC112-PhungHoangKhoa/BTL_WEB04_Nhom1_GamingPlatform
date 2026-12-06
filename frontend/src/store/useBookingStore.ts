@@ -7,12 +7,12 @@ import type {
   IRankTier,
   CalculatePriceResponse,
 } from '../types';
-
+// Kiểu dữ liệu cho từng tùy chọn phụ thêm
 export interface CustomOptionSelectionItem {
   selected: boolean;
   inputValue: string;
 }
-
+// Định nghĩa toàn bộ State và Actions của Zustand Store dùng cho luồng đặt đơn cày rank
 interface BookingState {
   selectedGame: IGame | null;
   selectedService: IService | null;
@@ -33,6 +33,7 @@ interface BookingState {
   resetBooking: () => void;
 }
 
+// Dùng Zustand + middleware persist để tự động lưu cấu hình đặt đơn vào localStorage ('booking-storage')
 export const useBookingStore = create<BookingState>()(
   persist(
     (set, get) => ({
@@ -65,7 +66,7 @@ export const useBookingStore = create<BookingState>()(
         });
         get().calculatePricePreview();
       },
-
+// Rank Tier hiện tại (startRankTier) và Rank Tier đích (targetRankTier) phải được chọn theo thứ tự tăng dần, nếu không sẽ báo lỗi
       setStartRankTier: (tier) => {
         set({ startRankTier: tier });
         const { targetRankTier } = get();
@@ -92,7 +93,7 @@ export const useBookingStore = create<BookingState>()(
         set({ targetRankTier: tier, calculationError: null });
         get().calculatePricePreview();
       },
-
+// Bật tắt một tùy chọn phụ phí theo key, sau đó gọi API tính lại tổng tiền
       toggleCustomOption: (key, selected) => {
         set((state) => {
           const current = state.customOptionsSelection[key] || {
@@ -124,7 +125,7 @@ export const useBookingStore = create<BookingState>()(
           },
         }));
       },
-
+// Gọi API Backend để tính giá xem trước (preview)
       calculatePricePreview: async () => {
         const {
           selectedService,
@@ -177,7 +178,7 @@ export const useBookingStore = create<BookingState>()(
           });
         }
       },
-
+ // Xóa sạch state đặt đơn sau khi đã tạo đơn thành công
       resetBooking: () => {
         set({
           selectedGame: null,
