@@ -1,3 +1,6 @@
+// ==========================================
+// Page cho định hướng phát triển thanh trong toán tương lai
+// ==========================================
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {

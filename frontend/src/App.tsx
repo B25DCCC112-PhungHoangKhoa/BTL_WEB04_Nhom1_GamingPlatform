@@ -50,7 +50,7 @@ export const App: React.FC = () => {
 
         {/* Các route khách hàng yêu cầu đăng nhập */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} /> //Page cho định hướng phát triển thanh trong toán tương lai
           <Route path="/orders" element={<MyOrdersPage />} />
           <Route path="/orders/:id" element={<OrderDetailPage />} />
         </Route>
