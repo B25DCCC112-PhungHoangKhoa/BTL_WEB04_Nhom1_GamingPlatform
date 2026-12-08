@@ -72,7 +72,6 @@ export const useBookingStore = create<BookingState>()(
         const { targetRankTier } = get();
         if (tier && targetRankTier && targetRankTier.index <= tier.index) {
           set({
-            targetRankTier: null,
             pricePreview: null,
             calculationError: 'Bậc rank đích phải cao hơn bậc rank hiện tại',
           });
